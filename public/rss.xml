@@ -7,6 +7,13 @@
     <description>Technical articles on software architecture, enterprise integration, production RAG, JavaScript, and ZaakiyJS by Sanu Khan.</description>
     <language>en</language>
     <item>
+      <title>Introducing ZaakiyJS: A Compiler-First, Signal-Driven TypeScript Framework | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/introducing-zaakiyjs-a-compiler-first-signal-driven-typescript-framework-1oli</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/introducing-zaakiyjs-a-compiler-first-signal-driven-typescript-framework-1oli</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Why I built ZaakiyJS, how its compiler and native DOM reactivity work, and what its modular architecture, SSR, SEO, and developer tooling offer.</description>
+    </item>
+    <item>
       <title>Building a JavaScript Framework From Scratch — Compiler, Signals &amp; DOM | Sanu Khan</title>
       <link>https://www.sanukhan.dev/blog/building-a-javascript-framework-from-scratch</link>
       <guid isPermaLink="true">https://www.sanukhan.dev/blog/building-a-javascript-framework-from-scratch</guid>
