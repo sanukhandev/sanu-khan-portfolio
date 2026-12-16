@@ -88,7 +88,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: {
     target: "es2022",
     cssCodeSplit: true,
-    sourcemap: false,
+    sourcemap: !isSsrBuild,
     copyPublicDir: !isSsrBuild
   }
 }));
