@@ -19,6 +19,8 @@ export function ContactSection(props: ContactSectionProps) {
   const email = signal("");
   const subject = signal("");
   const message = signal("");
+  const website = signal("");
+  let formStartedAt = Date.now();
   const submitting = signal(false);
   const statusKind = signal<"idle" | "error" | "success" | "mailto">("idle");
   const statusMessage = signal("");
@@ -68,7 +70,9 @@ export function ContactSection(props: ContactSectionProps) {
           name: trimmedName,
           email: trimmedEmail,
           subject: trimmedSubject,
-          message: trimmedMessage
+          message: trimmedMessage,
+          website: website.value,
+          startedAt: formStartedAt
         })
       });
 
@@ -90,6 +94,8 @@ export function ContactSection(props: ContactSectionProps) {
       email.value = "";
       subject.value = "";
       message.value = "";
+      website.value = "";
+      formStartedAt = Date.now();
     } catch {
       openMailtoFallback();
     } finally {
@@ -101,6 +107,21 @@ export function ContactSection(props: ContactSectionProps) {
     <section id="contact" class="sk-section" aria-labelledby="contact-heading">
       <div class="sk-container sk-contact-grid">
         <form class="sk-form" onSubmit={handleSubmit} noValidate>
+          <div class="sk-hp-field" aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website.value}
+              onInput={(e) => {
+                website.value = (e.currentTarget as HTMLInputElement).value;
+              }}
+            />
+          </div>
+
           <div class="sk-field">
             <label class="sk-label" htmlFor="contact-name">{copy.nameLabel}</label>
             <input

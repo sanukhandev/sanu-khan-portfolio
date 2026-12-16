@@ -1,4 +1,4 @@
-import { createLogger, defineConfig } from "vite";
+import { createLogger, defineConfig, loadEnv, type Plugin } from "vite";
 import { zaakiyPlugin } from "@zaakiyjs/vite-plugin";
 
 const logger = createLogger();
@@ -12,9 +12,79 @@ logger.warn = (msg, options) => {
   baseWarn(msg, options);
 };
 
+function localApiDevPlugin(): Plugin {
+  const MAX_DEV_BODY_BYTES = 32 * 1024;
+  const routes: Record<string, string> = {
+    "/api/ask": "/api/ask.ts",
+    "/api/contact": "/api/contact.ts"
+  };
+
+  return {
+    name: "sk-local-api-dev",
+    configureServer(server) {
+      const env = loadEnv(server.config.mode, process.cwd(), "");
+      for (const key of ["GEMINI_API_KEY", "GEMINI_MODEL", "RESEND_API_KEY", "CONTACT_TO_EMAIL", "CONTACT_FROM_EMAIL"]) {
+        if (env[key] && !process.env[key]) {
+          process.env[key] = env[key];
+        }
+      }
+
+      for (const [routePath, modulePath] of Object.entries(routes)) {
+        server.middlewares.use(routePath, async (req, res, next) => {
+          if (req.method !== "POST") {
+            next();
+            return;
+          }
+
+          try {
+            const chunks: Buffer[] = [];
+            let totalBytes = 0;
+            for await (const chunk of req) {
+              const buf = typeof chunk === "string" ? Buffer.from(chunk) : chunk;
+              totalBytes += buf.length;
+              if (totalBytes > MAX_DEV_BODY_BYTES) {
+                res.statusCode = 413;
+                res.setHeader("Content-Type", "application/json; charset=utf-8");
+                res.end(JSON.stringify({ error: "Payload too large." }));
+                return;
+              }
+              chunks.push(buf);
+            }
+            const raw = Buffer.concat(chunks).toString("utf8");
+            const body = raw ? JSON.parse(raw) : {};
+
+            const mod = await server.ssrLoadModule(modulePath);
+            const handler = mod.default;
+
+            let statusCode = 200;
+            const mockRes = {
+              status(code: number) {
+                statusCode = code;
+                return mockRes;
+              },
+              json(payload: unknown) {
+                res.statusCode = statusCode;
+                res.setHeader("Content-Type", "application/json; charset=utf-8");
+                res.end(JSON.stringify(payload));
+              }
+            };
+
+            await handler({ method: req.method, headers: req.headers, body }, mockRes);
+          } catch (err) {
+            console.error(`[local-api ${routePath}]`, err);
+            res.statusCode = 500;
+            res.setHeader("Content-Type", "application/json; charset=utf-8");
+            res.end(JSON.stringify({ error: `Local ${routePath} error.` }));
+          }
+        });
+      }
+    }
+  };
+}
+
 export default defineConfig({
   customLogger: logger,
-  plugins: [zaakiyPlugin()],
+  plugins: [zaakiyPlugin(), localApiDevPlugin()],
   build: {
     target: "es2022",
     cssCodeSplit: true,

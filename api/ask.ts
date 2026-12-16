@@ -1,11 +1,14 @@
 import { GoogleGenAI, Modality } from "@google/genai";
-import { buildGroundedFallbackReply, hybridRetrieve } from "../src/lib/hybrid-retrieval";
+import { hybridRetrieve } from "../src/lib/hybrid-retrieval";
 
 const DEFAULT_MODEL = "gemini-4-live";
-const LIVE_TIMEOUT_MS = 12_000;
+const LIVE_TIMEOUT_MS = 14_000;
 const RATE_WINDOW_MS = 5 * 60 * 1000;
 const RATE_MAX_REQUESTS = 20;
 const rateBuckets = new Map<string, number[]>();
+
+const CASUAL_GREETING_RE =
+  /^((hi+|hey+|hello+|yo|hola|salam|salaam|assalam[\w\s]*|good\s*(morning|afternoon|evening)|how\s+are\s+you(\s+doing)?|what'?s\s+up|thanks|thank\s+you|ok|okay|there|مرحبا|أهلا|اهلا|السلام\s*عليكم|كيف\s*حالك|شكرا)[\s,!?.،؟]*){1,3}$/i;
 
 async function generateWithLiveSession(
   apiKey: string,
@@ -49,13 +52,18 @@ async function generateWithLiveSession(
       .connect({
         model,
         config: {
-          responseModalities: [Modality.TEXT],
+          responseModalities: [Modality.AUDIO],
+          outputAudioTranscription: {},
           systemInstruction,
-          temperature: 0.35,
-          maxOutputTokens: 320
+          temperature: 0.4,
+          maxOutputTokens: 360
         },
         callbacks: {
           onmessage: (message) => {
+            const transcript = message.serverContent?.outputTranscription?.text;
+            if (typeof transcript === "string" && transcript.length > 0) {
+              chunks.push(transcript);
+            }
             const parts = message.serverContent?.modelTurn?.parts;
             if (Array.isArray(parts)) {
               for (const part of parts) {
@@ -71,11 +79,11 @@ async function generateWithLiveSession(
           onerror: (event) => {
             finish(new Error(event?.message || "Gemini Live WebSocket error"));
           },
-          onclose: () => {
+          onclose: (event) => {
             if (!settled) {
               const text = chunks.join("").trim();
               if (text) finish();
-              else finish(new Error("Gemini Live session closed before response"));
+              else finish(new Error(`Gemini Live closed (${event?.code ?? "unknown"}): ${event?.reason || "no response"}`));
             }
           }
         }
@@ -151,23 +159,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   // 1. Fast in-memory Hybrid Retrieval (BM25 + Semantic Trigram/Concept RRF)
-  const hits = hybridRetrieve(question, 5);
+  const isGreeting = CASUAL_GREETING_RE.test(question);
+  const rawHits = isGreeting ? [] : hybridRetrieve(question, 5);
+  const relevantHits = rawHits.filter((h) => h.lexicalScore >= 0.8 || h.semanticScore >= 0.14);
   const sources = Array.from(
-    new Map(hits.map((h) => [h.chunk.route, { title: h.chunk.title, route: h.chunk.route }])).values()
+    new Map(relevantHits.map((h) => [h.chunk.route, { title: h.chunk.title, route: h.chunk.route }])).values()
   ).slice(0, 3);
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
-    res.status(200).json({
-      answer: buildGroundedFallbackReply(question, hits, locale),
-      sources,
-      mode: "retrieval-only"
+    res.status(503).json({
+      error:
+        locale === "ar"
+          ? "خدمة الذكاء الاصطناعي غير مهيأة حالياً (مفتاح GEMINI_API_KEY مفقود)."
+          : "AI assistant is not configured yet (missing GEMINI_API_KEY)."
     });
     return;
   }
 
-  // 2. Build compact grounded context for fast, natural Gemini 2.5 Flash response
-  const contextBlock = hits
+  // 2. Build compact grounded context for fast, natural Gemini response
+  const contextBlock = relevantHits
     .map((h, i) => `[${i + 1}] ${h.chunk.title} (${h.chunk.route}): ${h.chunk.text}`)
     .join("\n\n");
 
@@ -182,15 +193,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     .join("\n");
 
   const systemInstruction = [
-    "You are 'Ask Sanu', a concise, warm, technically sharp assistant representing Sanu Khan (Senior Solutions Architect, Tech Lead & Creator of ZaakiyJS in Dubai, UAE).",
+    "You are 'Ask Sanu', a warm, articulate, technically sharp AI assistant on Sanu Khan's personal portfolio (Senior Solutions Architect, Tech Lead, and Creator of ZaakiyJS, based in Dubai, UAE).",
     "Rules:",
-    "- Answer naturally in plain, clean prose (2 to 4 concise sentences unless the user explicitly asks for a deep breakdown). Avoid markdown bullet walls, hype words, or robotic phrasing.",
-    "- Ground every fact strictly in the provided Context. Never invent clients, salaries, unverified benchmarks, or unpublished npm releases.",
-    "- If the answer is not in the Context, say so honestly and suggest emailing hello@sanukhan.dev.",
-    "- Reply in Arabic if the user writes in Arabic; otherwise reply in English."
+    "- Respond naturally like a helpful senior engineering colleague in 2 to 4 crisp, conversational sentences (unless the visitor asks for deeper technical detail).",
+    "- For casual greetings or small talk (e.g. 'hello', 'how are you'), reply warmly and briefly offer to help explore Sanu's architecture work, ZaakiyJS, enterprise integrations, or AI/RAG projects.",
+    "- Ground all factual claims about Sanu strictly in the provided Context. Never invent clients, salaries, unverified benchmarks, or unpublished npm releases.",
+    "- If a specific fact is not in the Context, say so honestly and suggest reaching out via hello@sanukhan.dev or the Contact page.",
+    "- Reply in Arabic if the user writes in Arabic; otherwise reply in English. Keep formatting clean without markdown noise."
   ].join("\n");
 
-  const prompt = `${historyText ? `Recent conversation:\n${historyText}\n\n` : ""}Context:\n${contextBlock || "(No matching portfolio context found)"}\n\nQuestion: ${question}`;
+  const prompt = `${historyText ? `Recent conversation:\n${historyText}\n\n` : ""}${contextBlock ? `Portfolio Context:\n${contextBlock}\n\n` : ""}Visitor: ${question}`;
 
   try {
     const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
@@ -205,8 +217,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         contents: prompt,
         config: {
           systemInstruction,
-          temperature: 0.35,
-          maxOutputTokens: 320
+          temperature: 0.4,
+          maxOutputTokens: 360
         }
       });
       answer = response.text?.trim();
@@ -221,12 +233,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       sources,
       mode: model.toLowerCase().includes("live") ? "gemini-live-hybrid" : "gemini-hybrid"
     });
-  } catch {
-    // Graceful degradation to grounded hybrid retrieval response
-    res.status(200).json({
-      answer: buildGroundedFallbackReply(question, hits, locale),
-      sources,
-      mode: "retrieval-fallback"
+  } catch (err) {
+    console.error("[api/ask] Gemini request failed:", err);
+    res.status(502).json({
+      error:
+        locale === "ar"
+          ? "تعذر الاتصال بـ Gemini حالياً. يرجى المحاولة مرة أخرى بعد لحظات."
+          : "Unable to reach Gemini right now. Please try again in a moment."
     });
   }
 }
