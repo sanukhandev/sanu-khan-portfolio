@@ -165,6 +165,9 @@ export function Navbar(props: NavbarProps) {
           </div>
         </div>
       </div>
+      <div class="sk-scroll-track" aria-hidden="true">
+        <div id="sk-scroll-progress" class="sk-scroll-progress" />
+      </div>
     </header>
   );
 }

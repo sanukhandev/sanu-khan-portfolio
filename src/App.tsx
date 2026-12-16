@@ -15,6 +15,7 @@ import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { ToolsIndexPage, ToolWorkbenchPage } from "./pages/ToolsPage";
 import { WorkPage } from "./pages/WorkPage";
+import { animateLocaleSwitch, animateRouteEnter, registerScrollProgressBar } from "./motion/transitions";
 import { parseRoute, saveLocalePreference } from "./router/routes";
 import { syncDocumentHead } from "./seo/head";
 
@@ -229,13 +230,23 @@ export function App() {
     window.addEventListener("popstate", handlePopState);
 
     let mountedHandle: { dispose: () => void } | null = null;
+    let stopScrollBar: (() => void) | null = null;
+    let prevLocale = route.value.locale;
+    let isFirstMount = true;
+
     const stopEffect = effect(() => {
       const current = route.value;
+      const localeChanged = !isFirstMount && current.locale !== prevLocale;
+      prevLocale = current.locale;
       syncDocumentHead(current);
 
       const outlet = document.getElementById("sk-app-shell");
       if (!outlet) return;
 
+      if (stopScrollBar) {
+        stopScrollBar();
+        stopScrollBar = null;
+      }
       if (mountedHandle) {
         mountedHandle.dispose();
         mountedHandle = null;
@@ -243,11 +254,26 @@ export function App() {
       outlet.textContent = "";
 
       mountedHandle = mountRouteView(outlet, current, navigate);
+
+      // Attach scroll progress bar & subtle route / locale transitions
+      const progressBar = document.getElementById("sk-scroll-progress");
+      if (progressBar) {
+        stopScrollBar = registerScrollProgressBar(progressBar);
+      }
+      if (localeChanged) {
+        const shell = outlet.querySelector(".sk-shell");
+        if (shell) animateLocaleSwitch(shell, current.locale);
+      } else if (!isFirstMount) {
+        const mainEl = document.getElementById("main-content");
+        if (mainEl) animateRouteEnter(mainEl);
+      }
+      isFirstMount = false;
     });
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
       stopEffect.dispose();
+      if (stopScrollBar) stopScrollBar();
       if (mountedHandle) {
         mountedHandle.dispose();
       }

@@ -1568,6 +1568,87 @@ html[lang="ar"] .sk-section-dark .sk-outlined {
   color: #ffa657;
 }
 
+/* ==========================================================================
+   Subtle Editorial Motion & Scroll Progress
+   ========================================================================== */
+.sk-scroll-track {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.sk-scroll-progress {
+  width: 100%;
+  height: 100%;
+  background: var(--sk-fg);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+html[dir="rtl"] .sk-scroll-progress {
+  transform-origin: 100% 50%;
+}
+
+.sk-hero-baseline {
+  transform-origin: left center;
+}
+
+@keyframes sk-gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.sk-hero-art-stage {
+  animation: sk-gentle-float 6.5s ease-in-out infinite;
+}
+
+.sk-expertise-card,
+.sk-experience-card,
+.sk-social-btn,
+.sk-lang-btn {
+  transition:
+    background-color 180ms var(--sk-ease),
+    color 180ms var(--sk-ease),
+    border-color 180ms var(--sk-ease),
+    transform 180ms var(--sk-ease),
+    box-shadow 180ms var(--sk-ease);
+}
+
+.sk-expertise-card:hover {
+  transform: translateY(-3px);
+}
+
+.sk-social-btn:hover,
+.sk-btn:hover {
+  transform: translateY(-1px);
+}
+
+.sk-locale-toast {
+  position: fixed;
+  inset-block-start: 5.5rem;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 200;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background: var(--sk-fg);
+  color: var(--sk-inverse);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
 .sk-hidden {
   display: none !important;
 }

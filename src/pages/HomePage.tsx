@@ -1,7 +1,9 @@
+import { onMount } from "@zaakiyjs/core";
 import { ContactSection } from "../components/ContactSection";
 import { AboutBoyIllustration, CaseStudyDiagram, HeroBoyIllustration } from "../components/FigmaIllustrations";
 import { ExpertiseIcon, ExternalIcon, SocialIcon } from "../components/Icons";
 import { bindSafeHref } from "../components/SafeLink";
+import { registerHomeAnimations } from "../motion/transitions";
 import { CASE_STUDIES } from "../data/case-studies";
 import { DEV_ARTICLES, formatLocalizedDate, GITHUB_REPOS } from "../data/content-feeds";
 import { EXPERIENCE } from "../data/experience";
@@ -105,29 +107,35 @@ export function HomePage(props: HomePageProps) {
     onNavigate(path);
   };
 
+  onMount(() => {
+    const homeRoot = document.getElementById("sk-home-root");
+    if (!homeRoot) return;
+    return registerHomeAnimations(homeRoot);
+  });
+
   return (
-    <div>
+    <div id="sk-home-root">
       {/* 1. Hero Section — Figma Boy layout */}
       <section class="sk-section sk-hero" aria-labelledby="hero-heading">
         <div class="sk-container sk-hero-grid">
           <div class="sk-hero-content">
             <h1 id="hero-heading" class="sk-display sk-hero-title">
-              <span>
+              <span class="sk-hero-anim">
                 <span>{copy.hero.greeting} </span>
                 <strong class="sk-display-bold">{copy.hero.name}</strong>
               </span>
-              <span class="sk-display-bold">{copy.hero.line1Bold}</span>
-              <span class="sk-outlined">{copy.hero.line2Outlined}</span>
+              <span class="sk-display-bold sk-hero-anim">{copy.hero.line1Bold}</span>
+              <span class="sk-outlined sk-hero-anim">{copy.hero.line2Outlined}</span>
             </h1>
 
-            <p class="sk-hero-role">{copy.hero.role}</p>
+            <p class="sk-hero-role sk-hero-anim">{copy.hero.role}</p>
 
-            <div class="sk-hero-copy">
+            <div class="sk-hero-copy sk-hero-anim">
               <p class="sk-lead">{copy.hero.bio1}</p>
               <p class="sk-lead">{copy.hero.bio2}</p>
             </div>
 
-            <div class="sk-hero-actions">
+            <div class="sk-hero-actions sk-hero-anim">
               <a
                 href="/work"
                 ref={bindSafeHref(workPath)}
@@ -146,7 +154,7 @@ export function HomePage(props: HomePageProps) {
               </a>
             </div>
 
-            <div class="sk-social-row" style={{ marginBlockStart: "0.5rem" }}>
+            <div class="sk-social-row sk-hero-anim" style={{ marginBlockStart: "0.5rem" }}>
               {SOCIAL_LINKS.map((item) => (
                 <a
                   key={`hero-${item.id}`}
@@ -168,10 +176,10 @@ export function HomePage(props: HomePageProps) {
       </section>
 
       {/* 2. Understated Professional Highlights */}
-      <section class="sk-highlights" aria-label={locale === "ar" ? "أبرز المحطات" : "Professional highlights"}>
+      <section class="sk-highlights" aria-label={locale === "ar" ? "أبرز المحطات" : "Professional highlights"} data-reveal-group="highlights">
         <div class="sk-container sk-highlights-grid">
           {highlights.map((item) => (
-            <div key={item.id} class="sk-highlight-card">
+            <div key={item.id} class="sk-highlight-card" data-reveal-item="true">
               <span class="sk-highlight-value">{item.value}</span>
               <span class="sk-highlight-label">{item.label}</span>
             </div>
@@ -187,10 +195,11 @@ export function HomePage(props: HomePageProps) {
             <strong>{copy.sections.whatIDoBold}</strong>
           </h2>
 
-          <div class="sk-expertise-grid">
+          <div class="sk-expertise-grid" data-reveal-group="expertise">
             {pillars.map((pillar) => (
               <article
                 key={pillar.id}
+                data-reveal-item="true"
                 class={pillar.featured ? "sk-expertise-card sk-expertise-card-featured" : "sk-expertise-card"}
               >
                 <div class="sk-expertise-icon">
@@ -212,10 +221,11 @@ export function HomePage(props: HomePageProps) {
             <strong>{copy.sections.experienceBold}</strong>
           </h2>
 
-          <div class="sk-experience-list">
+          <div class="sk-experience-list" data-reveal-group="experience">
             {recentExperience.map((entry) => (
               <article
                 key={entry.id}
+                data-reveal-item="true"
                 class={entry.isElevated ? "sk-experience-card sk-experience-card-elevated" : "sk-experience-card"}
               >
                 <div class="sk-experience-header">
@@ -251,7 +261,7 @@ export function HomePage(props: HomePageProps) {
       </section>
 
       {/* 5. About Me Preview */}
-      <section class="sk-section" aria-labelledby="about-heading">
+      <section class="sk-section" aria-labelledby="about-heading" data-reveal-group="about">
         <div class="sk-container sk-about-grid">
           <AboutBoyIllustration alt={locale === "ar" ? "رسم توضيحي شخصي لسانو خان" : "Monochrome portrait illustration"} />
 
@@ -288,10 +298,11 @@ export function HomePage(props: HomePageProps) {
             <strong>{copy.sections.featuredBold}</strong>
           </h2>
 
-          <div class="sk-case-rows">
+          <div class="sk-case-rows" data-reveal-group="cases">
             {featuredOnHome.map((cs) => (
               <article
                 key={cs.id}
+                data-reveal-item="true"
                 class={cs.isReversed ? "sk-case-row sk-case-row-reversed" : "sk-case-row"}
               >
                 <div class="sk-case-visual">
@@ -345,9 +356,9 @@ export function HomePage(props: HomePageProps) {
             <p class="sk-lead" style={{ textAlign: "center" }}>{copy.sections.writingIntro}</p>
           </div>
 
-          <div class="sk-cards-grid-3">
+          <div class="sk-cards-grid-3" data-reveal-group="writing">
             {recentArticles.map((article) => (
-              <article key={article.id} class="sk-card">
+              <article key={article.id} class="sk-card" data-reveal-item="true">
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
                   <div class="sk-meta-row" style={{ fontSize: "0.8rem", color: "var(--sk-muted)" }}>
                     <span>{article.dateText}</span>
@@ -409,9 +420,9 @@ export function HomePage(props: HomePageProps) {
             <p class="sk-lead" style={{ textAlign: "center" }}>{copy.sections.openSourceIntro}</p>
           </div>
 
-          <div class="sk-cards-grid-2">
+          <div class="sk-cards-grid-2" data-reveal-group="oss">
             {repos.map((repo) => (
-              <article key={repo.name} class="sk-card">
+              <article key={repo.name} class="sk-card" data-reveal-item="true">
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
                     <h3 dir="ltr" style={{ fontFamily: "var(--sk-font-mono)" }}>{repo.name}</h3>
