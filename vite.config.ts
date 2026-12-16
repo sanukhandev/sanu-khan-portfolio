@@ -82,12 +82,13 @@ function localApiDevPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   customLogger: logger,
   plugins: [zaakiyPlugin(), localApiDevPlugin()],
   build: {
     target: "es2022",
     cssCodeSplit: true,
-    sourcemap: false
+    sourcemap: false,
+    copyPublicDir: !isSsrBuild
   }
-});
+}));

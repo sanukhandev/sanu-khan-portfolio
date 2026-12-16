@@ -1,5 +1,5 @@
 import { GoogleGenAI, Modality } from "@google/genai";
-import { hybridRetrieve } from "../src/lib/hybrid-retrieval";
+import { hybridRetrieve } from "./_generated/hybrid-retrieval.js";
 
 const DEFAULT_MODEL = "gemini-4-live";
 const LIVE_TIMEOUT_MS = 14_000;
