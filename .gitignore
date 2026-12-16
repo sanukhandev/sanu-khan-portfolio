@@ -1,10 +1,58 @@
-node_modules
-dist
-.seo-cache
-.vercel
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build & SEO Prerender Outputs
+dist/
+dist-ssr/
+.seo-cache/
+*.local
+
+# Testing & Coverage
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Vercel & Deployment
+.vercel/
+
+# Environment Variables & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Logs
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# TypeScript & Tooling Caches
+*.tsbuildinfo
+.eslintcache
+.vite/
+.turbo/
+
+# Editor & OS Files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Keep local ZaakiyJS framework tarballs tracked for reproducible Vercel builds
+!.zaakiy-packages/
+!.zaakiy-packages/*.tgz
