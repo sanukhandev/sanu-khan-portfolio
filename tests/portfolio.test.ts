@@ -17,6 +17,7 @@ import {
 import { buildPath, parseRoute, switchLocalePath } from "../src/router/routes";
 import { getRouteSeoData } from "../src/seo/head";
 import { getMasterSeoInventory, PERSON_ENTITY_ID } from "../src/seo/registry";
+import { buildGroundedFallbackReply, hybridRetrieve } from "../src/lib/hybrid-retrieval";
 import { extractMarkdownBlocks, normalizeDevApiItem } from "../src/services/devto";
 import { parseInlineTokens, parseMarkdown, tokenizeCodeLine } from "../src/utils/markdown";
 
@@ -187,5 +188,20 @@ describe("DEV.to API service", () => {
     expect(codeTokens.some((t) => t.kind === "keyword" && t.text === "const")).toBe(true);
     expect(codeTokens.some((t) => t.kind === "number" && t.text === "42")).toBe(true);
     expect(codeTokens.some((t) => t.kind === "comment")).toBe(true);
+  });
+});
+
+describe("Ask Sanu hybrid retrieval engine", () => {
+  it("ranks ZaakiyJS and Enterprise Retail chunks accurately via BM25 + semantic RRF", () => {
+    const zaakiyHits = hybridRetrieve("Tell me about ZaakiyJS framework compiler", 5);
+    expect(zaakiyHits.length).toBeGreaterThan(0);
+    expect(zaakiyHits.some((h) => h.chunk.route.includes("zaakiyjs"))).toBe(true);
+
+    const retailHits = hybridRetrieve("SAP PIM Shopify retail integration", 5);
+    expect(retailHits.length).toBeGreaterThan(0);
+    expect(retailHits.some((h) => h.chunk.route.includes("enterprise-retail-integration"))).toBe(true);
+
+    const fallback = buildGroundedFallbackReply("ZaakiyJS", zaakiyHits, "en");
+    expect(fallback.length).toBeGreaterThan(20);
   });
 });

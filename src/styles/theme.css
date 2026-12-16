@@ -1649,6 +1649,215 @@ html[dir="rtl"] .sk-scroll-progress {
   pointer-events: none;
 }
 
+/* ==========================================================================
+   Ask Sanu — Monochrome Hybrid RAG Chat Widget
+   ========================================================================== */
+.sk-ask-root {
+  position: fixed;
+  inset-inline-end: 1.5rem;
+  inset-block-end: 1.5rem;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.sk-ask-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 9999px;
+  border: 2px solid var(--sk-fg);
+  background: var(--sk-fg);
+  color: var(--sk-inverse);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.35);
+  transition: transform 160ms var(--sk-ease), background-color 160ms var(--sk-ease);
+}
+
+.sk-ask-fab:hover {
+  transform: translateY(-2px);
+  background: #27272a;
+}
+
+.sk-ask-panel {
+  width: min(390px, calc(100vw - 2rem));
+  max-height: min(560px, calc(100vh - 6.5rem));
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--sk-fg);
+  border-radius: 12px;
+  background: var(--sk-bg);
+  box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+}
+
+.sk-ask-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  background: var(--sk-dark);
+  color: var(--sk-inverse);
+}
+
+.sk-ask-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--sk-inverse);
+  color: var(--sk-fg);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.sk-ask-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #3f3f46;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sk-inverse);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.sk-ask-close:hover {
+  background: #27272a;
+}
+
+.sk-ask-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 180px;
+}
+
+.sk-ask-msg {
+  max-width: 88%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.sk-ask-msg-user {
+  align-self: flex-end;
+  background: var(--sk-fg);
+  color: var(--sk-inverse);
+}
+
+.sk-ask-msg-bot {
+  align-self: flex-start;
+  background: var(--sk-surface);
+  color: var(--sk-fg);
+  border: 1px solid var(--sk-border-soft);
+}
+
+.sk-ask-msg-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.sk-ask-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block-start: 0.55rem;
+}
+
+.sk-ask-source-chip {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--sk-fg);
+  background: var(--sk-bg);
+  color: var(--sk-fg);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+}
+
+.sk-ask-source-chip:hover {
+  background: var(--sk-fg);
+  color: var(--sk-inverse);
+}
+
+.sk-ask-typing {
+  padding: 0 1rem 0.45rem;
+  font-size: 0.78rem;
+  color: var(--sk-muted);
+}
+
+.sk-ask-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-block-start: 1px solid var(--sk-border-soft);
+  background: #fafafa;
+}
+
+.sk-ask-starter {
+  padding: 0.28rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid #d4d4d8;
+  background: var(--sk-bg);
+  color: var(--sk-neutral);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.sk-ask-starter:hover {
+  border-color: var(--sk-fg);
+  color: var(--sk-fg);
+}
+
+.sk-ask-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-block-start: 1px solid var(--sk-border-soft);
+  background: var(--sk-bg);
+}
+
+.sk-ask-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--sk-fg);
+  border-radius: 4px;
+  font-size: 0.88rem;
+  background: var(--sk-bg);
+  color: var(--sk-fg);
+}
+
+.sk-ask-send {
+  padding: 0.55rem 0.95rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--sk-fg);
+  background: var(--sk-fg);
+  color: var(--sk-inverse);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.sk-ask-send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .sk-hidden {
   display: none !important;
 }

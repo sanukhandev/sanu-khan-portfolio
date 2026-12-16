@@ -1,6 +1,7 @@
 import { onMount } from "@zaakiyjs/core";
 import { mount } from "@zaakiyjs/dom";
 import { effect, signal } from "@zaakiyjs/signals";
+import { AskSanuWidget } from "./components/AskSanuWidget";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { getAuthorityPageBySlug } from "./data/seo-pages";
@@ -254,6 +255,21 @@ export function App() {
       outlet.textContent = "";
 
       mountedHandle = mountRouteView(outlet, current, navigate);
+
+      // Mount floating Ask Sanu widget inside shell
+      const chatHost = document.createElement("div");
+      outlet.appendChild(chatHost);
+      const chatHandle = mount(
+        () => <AskSanuWidget locale={current.locale} onNavigate={navigate} />,
+        chatHost
+      );
+      const prevDispose = mountedHandle.dispose;
+      mountedHandle = {
+        dispose: () => {
+          chatHandle.dispose();
+          prevDispose();
+        }
+      };
 
       // Attach scroll progress bar & subtle route / locale transitions
       const progressBar = document.getElementById("sk-scroll-progress");
