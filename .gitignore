@@ -56,3 +56,6 @@ Desktop.ini
 # Keep local ZaakiyJS framework tarballs tracked for reproducible Vercel builds
 !.zaakiy-packages/
 !.zaakiy-packages/*.tgz
+
+.vercel
+.env*
