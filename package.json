@@ -7,11 +7,13 @@
   "scripts": {
     "dev": "vite",
     "sync:data": "node scripts/sync-data.mjs",
-    "build": "tsc --noEmit && vite build && node scripts/postbuild-seo.mjs",
+    "build:seo-registry": "vite build --ssr src/seo/registry.ts --outDir .seo-cache --emptyOutDir",
+    "build": "tsc --noEmit && vite build && pnpm build:seo-registry && node scripts/postbuild-seo.mjs",
+    "validate:seo": "node scripts/validate-seo.mjs",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm typecheck && pnpm test && pnpm build && pnpm validate:seo"
   },
   "dependencies": {
     "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",

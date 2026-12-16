@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sanu Khan — Engineering, Architecture &amp; AI Notes</title>
+    <link>https://www.sanukhan.dev/blog</link>
+    <atom:link href="https://www.sanukhan.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Technical articles on software architecture, enterprise integration, production RAG, JavaScript, and ZaakiyJS by Sanu Khan.</description>
+    <language>en</language>
+    <item>
+      <title>Building a JavaScript Framework From Scratch — Compiler, Signals &amp; DOM | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/building-a-javascript-framework-from-scratch</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/building-a-javascript-framework-from-scratch</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Engineering lessons from building ZaakiyJS: TSX AST analysis, versioned IR, fine-grained signals, synchronous ownership, compile-time URL safety, and SSR.</description>
+    </item>
+    <item>
+      <title>Production-Ready RAG Architecture — Hybrid Search &amp; Multi-Tenant Safety | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/production-ready-rag-architecture</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/production-ready-rag-architecture</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Architecting production RAG systems with PostgreSQL + pgvector hybrid search, metadata filtering, tenant isolation, source grounding, and policy-gated actions.</description>
+    </item>
+    <item>
+      <title>Enterprise API Integration Architecture Guide — Events &amp; Canonical Contracts | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/enterprise-api-integration-architecture</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/enterprise-api-integration-architecture</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to architect resilient enterprise integrations across SAP, PIM, Shopify, Kibo, and OMS using canonical schemas, Event Hubs/Kafka, and idempotent consumers.</description>
+    </item>
+    <item>
+      <title>25 Million Records Later: Why Your RAG Pipeline Still Isn&#39;t Production-Ready | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/25-million-records-later-why-your-rag-pipeline-still-isnt-production-ready-32al</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/25-million-records-later-why-your-rag-pipeline-still-isnt-production-ready-32al</guid>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+      <description>A practical architecture review of AWS&#39;s Ray-based RAG ingestion pipeline—and the reliability, security, and retrieval gates needed to operate RAG in production.</description>
+    </item>
+    <item>
+      <title>Gemini 4 Carbon: AI Can Find, Exploit and Patch Vulnerabilities. Are We Ready? | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/gemini-4-carbon-ai-can-find-exploit-and-patch-vulnerabilities-are-we-ready-28bi</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/gemini-4-carbon-ai-can-find-exploit-and-patch-vulnerabilities-are-we-ready-28bi</guid>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Google&#39;s Gemini 4 Carbon pushes agentic AI toward autonomous security engineering. Here&#39;s what architects should verify before giving agents production access.</description>
+    </item>
+    <item>
+      <title>Automation in 2026: AI Agents Are Easy. Reliable Workflows Aren&#39;t. | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/automation-in-2026-ai-agents-are-easy-reliable-workflows-arent-jf2</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/automation-in-2026-ai-agents-are-easy-reliable-workflows-arent-jf2</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>A workflow that runs is not the same thing as a system you can trust.   Imagine this.  A visitor...</description>
+    </item>
+    <item>
+      <title>Your Code Has a Pyramid Problem. Here&#39;s How to Fix It. | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/your-code-has-a-pyramid-problem-heres-how-to-fix-it-553g</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/your-code-has-a-pyramid-problem-heres-how-to-fix-it-553g</guid>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Refactor nested JavaScript and TypeScript conditions with guard clauses, early returns, and a flatter happy path—without changing behavior.</description>
+    </item>
+    <item>
+      <title>PHP2Shell: Your PHP App Can Be Hacked Before Your Code Runs | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/php2shell-your-php-app-can-be-hacked-before-your-code-runs-50d</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/php2shell-your-php-app-can-be-hacked-before-your-code-runs-50d</guid>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Two critical PHP engine flaws (CVE-2026-109618 and CVE-2026-109619) enable unauthenticated RCE. See affected versions, how they work, and an emergency patch guide.</description>
+    </item>
+    <item>
+      <title>RAG Explained: How AI Finds Answers in 600 Documents Without Retraining | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/rag-explained-how-ai-finds-answers-in-600-documents-without-retraining-2f4n</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/rag-explained-how-ai-finds-answers-in-600-documents-without-retraining-2f4n</guid>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Understand retrieval-augmented generation from document chunking and embeddings to vector search, grounded prompts, citations, and production security.</description>
+    </item>
+    <item>
+      <title>Your Code Isn&#39;t Clean If Someone Has to Decode It | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/your-code-isnt-clean-if-someone-has-to-decode-it-4dc8</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/your-code-isnt-clean-if-someone-has-to-decode-it-4dc8</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Clean code isn&#39;t about clever syntax. Learn how intention-revealing names, readable TypeScript, and better code reviews reduce cognitive load and maintenance costs.</description>
+    </item>
+    <item>
+      <title>52 Possibilities. 5 Cards. No Guessing. Here’s the Algorithm. | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/52-possibilities-5-cards-no-guessing-heres-the-algorithm-89c</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/52-possibilities-5-cards-no-guessing-heres-the-algorithm-89c</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+      <description>I recently came across a card trick that initially looked like ordinary magic.  Five cards are...</description>
+    </item>
+    <item>
+      <title>I Built an ERP in 25 Hours With AI — Vibe Coding Is Getting Serious | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/i-built-an-erp-in-25-hours-with-ai-vibe-coding-is-getting-serious-1e2k</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/i-built-an-erp-in-25-hours-with-ai-vibe-coding-is-getting-serious-1e2k</guid>
+      <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
+      <description>TL;DR: In roughly 25 hours, I went from requirements and architecture to a working full-stack ERP...</description>
+    </item>
+    <item>
+      <title>Codex CLI 0.157.0 Broke on Windows — Here’s How I Got Back to Work [DO NOT UPDATE CODEX !! ] | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/codex-cli-01570-broke-on-windows-heres-how-i-got-back-to-work-do-not-update-codex--19gh</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/codex-cli-01570-broke-on-windows-heres-how-i-got-back-to-work-do-not-update-codex--19gh</guid>
+      <pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
+      <description>I updated Codex CLI expecting the usual experience:    codex        Enter fullscreen mode           ...</description>
+    </item>
+    <item>
+      <title>Stop Scaling Out: Your Server Might Just Need More RAM | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/stop-scaling-out-your-server-might-just-need-more-ram-5781</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/stop-scaling-out-your-server-might-just-need-more-ram-5781</guid>
+      <pubDate>Tue, 08 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Horizontal scaling sounds architectural. Vertical scaling sounds temporary.  So when an application...</description>
+    </item>
+    <item>
+      <title>Round Robin Is Lying to You: Equal Traffic Equal Load | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/round-robin-is-lying-to-you-equal-traffic-equal-load-6io</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/round-robin-is-lying-to-you-equal-traffic-equal-load-6io</guid>
+      <pubDate>Mon, 07 Sep 2026 00:00:00 GMT</pubDate>
+      <description>&amp;gt; Your load balancer can distribute traffic perfectly and still overload a server. Here&#39;s the part...</description>
+    </item>
+    <item>
+      <title>How to Choose Between SQL, NoSQL, and Everything in Between | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/how-to-choose-between-sql-nosql-and-everything-in-between-5gl4</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/how-to-choose-between-sql-nosql-and-everything-in-between-5gl4</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
+      <description>System Design from Developer to Architect — Part 2   In Part 1, we took a backend from:    User →...</description>
+    </item>
+    <item>
+      <title>How to Scale a Backend From 1 User to 1 Million Users | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/how-to-scale-a-backend-from-1-user-to-1-million-users-2k6p</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/how-to-scale-a-backend-from-1-user-to-1-million-users-2k6p</guid>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
+      <description>System Design from Developer to Architect --- Part 1  In Part 0, we started with a simple rule:...</description>
+    </item>
+    <item>
+      <title>How to Think About System Design Without Just Drawing Boxes | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/how-to-think-about-system-design-without-just-drawing-boxes-24el</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/how-to-think-about-system-design-without-just-drawing-boxes-24el</guid>
+      <pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>
+      <description>System design isn&#39;t about drawing more boxes. It&#39;s about knowing when the next box becomes...</description>
+    </item>
+    <item>
+      <title>Operational Intelligence: The Missing Nervous System of Modern Business Operations | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/operational-intelligence-the-missing-nervous-system-of-modern-business-operations-4bf</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/operational-intelligence-the-missing-nervous-system-of-modern-business-operations-4bf</guid>
+      <pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
+      <description>Why Operational Intelligence (OpsInt) is becoming the foundation of AI-native enterprise systems,...</description>
+    </item>
+    <item>
+      <title>How Claude Code Improved My LinkedIn Profile Visibility !! | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/how-claude-code-improved-my-linkedin-profile-visibility--390b</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/how-claude-code-improved-my-linkedin-profile-visibility--390b</guid>
+      <pubDate>Mon, 11 May 2026 00:00:00 GMT</pubDate>
+      <description>A practical 4-minute case study on using Claude Code to review, restructure, and optimise a LinkedIn...</description>
+    </item>
+    <item>
+      <title>Aruvix.com A Private, Offline-First Developer Toolkit for JSON, APIs, QA, and Frontend Utilities | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/aruvixcom-a-private-offline-first-developer-toolkit-for-json-apis-qa-and-frontend-utilities-416d</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/aruvixcom-a-private-offline-first-developer-toolkit-for-json-apis-qa-and-frontend-utilities-416d</guid>
+      <pubDate>Fri, 08 May 2026 00:00:00 GMT</pubDate>
+      <description>An independent review of Aruvix.com, a browser-local toolkit that combines JSON formatting, API...</description>
+    </item>
+    <item>
+      <title>API Gateway: The Bouncer Your Microservices Didn’t Know They Needed | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/api-gateway-the-bouncer-your-microservices-didnt-know-they-needed-1j0e</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/api-gateway-the-bouncer-your-microservices-didnt-know-they-needed-1j0e</guid>
+      <pubDate>Wed, 24 Dec 2025 00:00:00 GMT</pubDate>
+      <description>API Gateway: The Bouncer at the Club Called “Your Backend”   If your system is a party,...</description>
+    </item>
+    <item>
+      <title>DuckDB vs SQLite: When to Use In-Process Columnar Analytics | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/duckdb-the-sqlite-of-analytics-you-didnt-know-you-needed-579m</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/duckdb-the-sqlite-of-analytics-you-didnt-know-you-needed-579m</guid>
+      <pubDate>Wed, 20 Aug 2025 00:00:00 GMT</pubDate>
+      <description>Practical comparison of DuckDB vs SQLite: columnar OLAP vs row-oriented OLTP, querying Parquet/CSV directly in-process, and when DuckDB eliminates heavy warehouse pipelines.</description>
+    </item>
+    <item>
+      <title>JavaScript Proxy Explained: Traps, Reactivity &amp; Production Use Cases | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/unmasking-javascript-proxies-the-secret-agents-of-your-objects-4eac</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/unmasking-javascript-proxies-the-secret-agents-of-your-objects-4eac</guid>
+      <pubDate>Mon, 07 Jul 2025 00:00:00 GMT</pubDate>
+      <description>A practical engineering guide to JavaScript Proxy: how get/set/has traps work, when to use Reflect, Proxy-based reactivity vs signals, and real production pitfalls.</description>
+    </item>
+    <item>
+      <title>Node.js API Best Practices — Contracts, Idempotency &amp; Observability | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/nodejs-api-best-practices</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/nodejs-api-best-practices</guid>
+      <pubDate>Tue, 01 Jul 2025 00:00:00 GMT</pubDate>
+      <description>Production Node.js &amp; TypeScript API architecture: contract-first validation, idempotency keys, structured errors, timeouts, and observability.</description>
+    </item>
+    <item>
+      <title>Creating a Merge Sort Array Prototype for Nested Objects, Strings, and Numbers in JavaScript | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/creating-a-merge-sort-array-prototype-for-nested-objects-strings-and-numbers-in-javascript-4l3j</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/creating-a-merge-sort-array-prototype-for-nested-objects-strings-and-numbers-in-javascript-4l3j</guid>
+      <pubDate>Wed, 18 Jun 2025 00:00:00 GMT</pubDate>
+      <description>Learn how to extend JavaScript&#39;s Array prototype with a powerful and flexible merge sort function...</description>
+    </item>
+    <item>
+      <title>JavaScript Algorithms &amp; Big O Patterns for Production | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/javascript-algorithms</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/javascript-algorithms</guid>
+      <pubDate>Wed, 18 Jun 2025 00:00:00 GMT</pubDate>
+      <description>Practical algorithmic patterns in JavaScript: sliding window, custom merge sort for nested objects, Big O trade-offs, and eliminating hidden O(n²) bottlenecks.</description>
+    </item>
+    <item>
+      <title>Why Project Euler Might Be the Most Powerful DSA Trainer You&#39;re Not Using Yet | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/why-project-euler-might-be-the-most-powerful-dsa-trainer-youre-not-using-yet-293c</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/why-project-euler-might-be-the-most-powerful-dsa-trainer-youre-not-using-yet-293c</guid>
+      <pubDate>Tue, 17 Jun 2025 00:00:00 GMT</pubDate>
+      <description>“Most coders know LeetCode. Fewer know Project Euler. But those who do? They think deeper, optimise...</description>
+    </item>
+    <item>
+      <title>How Warp Terminal Saved Me from a Git Disaster (With Just One Prompt) | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/how-warp-terminal-saved-me-from-a-git-disaster-with-just-one-prompt-3fge</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/how-warp-terminal-saved-me-from-a-git-disaster-with-just-one-prompt-3fge</guid>
+      <pubDate>Thu, 08 May 2025 00:00:00 GMT</pubDate>
+      <description>When Git rebasing goes wrong, Warp Terminal can be your smartest ally. Here&#39;s how it helped me reset...</description>
+    </item>
+    <item>
+      <title>Building a Cost-Effective Full-Stack SaaS Platform: A Practical Guide for Small to Mid-Size IT Startups | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/building-a-cost-effective-full-stack-saas-platform-a-practical-guide-for-small-to-mid-size-it-2d44</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/building-a-cost-effective-full-stack-saas-platform-a-practical-guide-for-small-to-mid-size-it-2d44</guid>
+      <pubDate>Tue, 22 Apr 2025 00:00:00 GMT</pubDate>
+      <description>&quot;It’s not the tools you have faith in – tools are just tools – they work, or they don’t. It’s the...</description>
+    </item>
+    <item>
+      <title>Unravelling P vs NP: How This Unsolved Problem Influences the Future of AI with Quantum Computing | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/unravelling-p-vs-np-how-this-unsolved-problem-influences-the-future-of-ai-with-quantum-computing-37c3</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/unravelling-p-vs-np-how-this-unsolved-problem-influences-the-future-of-ai-with-quantum-computing-37c3</guid>
+      <pubDate>Thu, 20 Jun 2024 00:00:00 GMT</pubDate>
+      <description>In the world of artificial intelligence, the P vs NP problem looms large as one of the most profound...</description>
+    </item>
+    <item>
+      <title>A Comprehensive Guide to Big O Notation and Efficient Coding Practices with Examples | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/a-comprehensive-guide-to-big-o-notation-and-efficient-coding-practices-with-examples-44n2</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/a-comprehensive-guide-to-big-o-notation-and-efficient-coding-practices-with-examples-44n2</guid>
+      <pubDate>Wed, 19 Jun 2024 00:00:00 GMT</pubDate>
+      <description>In the world of software development, algorithms play a crucial role in solving complex problems...</description>
+    </item>
+    <item>
+      <title>P vs NP Problem: The Ultimate Computer / Math Puzzle | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/p-vs-np-problem-the-ultimate-computer-math-puzzle-5hj0</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/p-vs-np-problem-the-ultimate-computer-math-puzzle-5hj0</guid>
+      <pubDate>Wed, 19 Jun 2024 00:00:00 GMT</pubDate>
+      <description>This is a submission for DEV Computer Science Challenge v24.06.12: One Byte Explainer.          ...</description>
+    </item>
+    <item>
+      <title>The Sliding Window Technique: A Powerful Algorithm for JavaScript Developers | Sanu Khan</title>
+      <link>https://www.sanukhan.dev/blog/the-sliding-window-technique-a-powerful-algorithm-for-javascript-developers-3nfm</link>
+      <guid isPermaLink="true">https://www.sanukhan.dev/blog/the-sliding-window-technique-a-powerful-algorithm-for-javascript-developers-3nfm</guid>
+      <pubDate>Tue, 11 Apr 2023 00:00:00 GMT</pubDate>
+      <description>As a JavaScript developer, you are constantly dealing with algorithms and data structures. One of the...</description>
+    </item>
+  </channel>
+</rss>

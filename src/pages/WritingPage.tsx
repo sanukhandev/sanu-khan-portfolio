@@ -7,15 +7,22 @@ import type { Locale } from "../data/types";
 
 export interface WritingPageProps {
   readonly locale: Locale;
+  readonly onNavigate?: (path: string) => void;
 }
 
 const PAGE_SIZE = 9;
 
 export function WritingPage(props: WritingPageProps) {
-  const { locale } = props;
+  const { locale, onNavigate } = props;
   const copy = UI_COPY[locale];
   const topTags = getTopArticleTags(10).map((tag) => ({ id: tag, label: `#${tag}` }));
   const totalArticleCount = DEV_ARTICLES.length;
+
+  const go = (event: MouseEvent, path: string) => {
+    if (!onNavigate) return;
+    event.preventDefault();
+    onNavigate(path);
+  };
 
   const selectedTag = signal<string>("all");
   const visibleLimit = signal<number>(PAGE_SIZE);
@@ -39,18 +46,22 @@ export function WritingPage(props: WritingPageProps) {
   const totalMatches = computed(() => visibleIdSet.value.total);
   const hasMore = computed(() => visibleIdSet.value.shown < visibleIdSet.value.total);
 
-  const articleList = DEV_ARTICLES.map((article) => ({
-    id: String(article.id),
-    numId: article.id,
-    title: article.title,
-    description: article.description,
-    url: article.url,
-    hasCover: Boolean(article.coverImage),
-    coverSrc: article.coverImage ?? "/og-image.svg",
-    dateText: formatLocalizedDate(article.publishedAt, locale),
-    readTime: `${article.readingTimeMinutes} ${copy.sections.minRead}`,
-    displayTags: article.tags.slice(0, 4).map((tag) => ({ id: `${article.id}-t-${tag}`, label: `#${tag}` }))
-  }));
+  const articleList = DEV_ARTICLES.map((article) => {
+    const slug = article.url.split("/").filter(Boolean).pop() ?? "";
+    return {
+      id: String(article.id),
+      numId: article.id,
+      title: article.title,
+      description: article.description,
+      url: article.url,
+      internalHref: slug ? `/blog/${slug}` : "/blog",
+      hasCover: Boolean(article.coverImage),
+      coverSrc: article.coverImage ?? "/og-image.svg",
+      dateText: formatLocalizedDate(article.publishedAt, locale),
+      readTime: `${article.readingTimeMinutes} ${copy.sections.minRead}`,
+      displayTags: article.tags.slice(0, 4).map((tag) => ({ id: `${article.id}-t-${tag}`, label: `#${tag}` }))
+    };
+  });
 
   return (
     <section class="sk-section" aria-labelledby="writing-page-heading">
@@ -132,16 +143,26 @@ export function WritingPage(props: WritingPageProps) {
                     <span key={tag.id} class="sk-tag">{tag.label}</span>
                   ))}
                 </div>
-                <a
-                  href="https://dev.to/sanukhandev"
-                  ref={bindSafeHref(article.url)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="sk-btn sk-btn-outline sk-btn-sm"
-                >
-                  <span>{copy.sections.readOnDev}</span>
-                  <ExternalIcon />
-                </a>
+                <div class="sk-meta-row">
+                  <a
+                    href="/blog"
+                    ref={bindSafeHref(article.internalHref)}
+                    class="sk-btn sk-btn-primary sk-btn-sm"
+                    onClick={(e) => go(e, article.internalHref)}
+                  >
+                    {locale === "ar" ? "اقرأ الملخص" : "Read Guide"}
+                  </a>
+                  <a
+                    href="https://dev.to/sanukhandev"
+                    ref={bindSafeHref(article.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="sk-btn sk-btn-outline sk-btn-sm"
+                  >
+                    <span>{copy.sections.readOnDev}</span>
+                    <ExternalIcon />
+                  </a>
+                </div>
               </div>
             </article>
           ))}

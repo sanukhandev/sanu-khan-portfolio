@@ -3,11 +3,16 @@ import { mount } from "@zaakiyjs/dom";
 import { effect, signal } from "@zaakiyjs/signals";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
+import { getAuthorityPageBySlug } from "./data/seo-pages";
+import type { ToolSlug } from "./data/tools";
 import type { ParsedRoute } from "./data/types";
 import { AboutPage } from "./pages/AboutPage";
+import { AuthorityPage, HubIndexPage } from "./pages/AuthorityPage";
+import { BlogArticlePage } from "./pages/BlogArticlePage";
 import { CaseStudyPage } from "./pages/CaseStudyPage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
+import { ToolsIndexPage, ToolWorkbenchPage } from "./pages/ToolsPage";
 import { WorkPage } from "./pages/WorkPage";
 import { WritingPage } from "./pages/WritingPage";
 import { parseRoute, saveLocalePreference } from "./router/routes";
@@ -33,14 +38,14 @@ function mountRouteView(
           <main id="main-content" tabIndex={-1}>
             <AboutPage locale={current.locale} />
           </main>
-          <Footer locale={current.locale} />
+          <Footer locale={current.locale} onNavigate={navigate} />
         </div>
       ),
       outlet
     );
   }
 
-  if (current.kind === "work") {
+  if (current.kind === "work" || current.kind === "projects") {
     return mount(
       () => (
         <div class="sk-shell">
@@ -48,14 +53,14 @@ function mountRouteView(
           <main id="main-content" tabIndex={-1}>
             <WorkPage locale={current.locale} onNavigate={navigate} />
           </main>
-          <Footer locale={current.locale} />
+          <Footer locale={current.locale} onNavigate={navigate} />
         </div>
       ),
       outlet
     );
   }
 
-  if (current.kind === "case-study") {
+  if (current.kind === "case-study" || current.kind === "project-detail") {
     return mount(
       () => (
         <div class="sk-shell">
@@ -67,26 +72,108 @@ function mountRouteView(
               onNavigate={navigate}
             />
           </main>
-          <Footer locale={current.locale} />
+          <Footer locale={current.locale} onNavigate={navigate} />
         </div>
       ),
       outlet
     );
   }
 
-  if (current.kind === "writing") {
+  if (current.kind === "writing" || current.kind === "blog") {
     return mount(
       () => (
         <div class="sk-shell">
           <Navbar route={current} onNavigate={navigate} />
           <main id="main-content" tabIndex={-1}>
-            <WritingPage locale={current.locale} />
+            <WritingPage locale={current.locale} onNavigate={navigate} />
           </main>
-          <Footer locale={current.locale} />
+          <Footer locale={current.locale} onNavigate={navigate} />
         </div>
       ),
       outlet
     );
+  }
+
+  if (current.kind === "blog-article") {
+    return mount(
+      () => (
+        <div class="sk-shell">
+          <Navbar route={current} onNavigate={navigate} />
+          <main id="main-content" tabIndex={-1}>
+            <BlogArticlePage slug={current.slug ?? "javascript-algorithms"} onNavigate={navigate} />
+          </main>
+          <Footer locale={current.locale} onNavigate={navigate} />
+        </div>
+      ),
+      outlet
+    );
+  }
+
+  if (current.kind === "tools") {
+    return mount(
+      () => (
+        <div class="sk-shell">
+          <Navbar route={current} onNavigate={navigate} />
+          <main id="main-content" tabIndex={-1}>
+            <ToolsIndexPage onNavigate={navigate} />
+          </main>
+          <Footer locale={current.locale} onNavigate={navigate} />
+        </div>
+      ),
+      outlet
+    );
+  }
+
+  if (current.kind === "tool-detail") {
+    return mount(
+      () => (
+        <div class="sk-shell">
+          <Navbar route={current} onNavigate={navigate} />
+          <main id="main-content" tabIndex={-1}>
+            <ToolWorkbenchPage
+              slug={(current.slug as ToolSlug) ?? "json-formatter-online"}
+              onNavigate={navigate}
+            />
+          </main>
+          <Footer locale={current.locale} onNavigate={navigate} />
+        </div>
+      ),
+      outlet
+    );
+  }
+
+  if (current.kind === "hub" && current.hubKind) {
+    const hubKind = current.hubKind;
+    return mount(
+      () => (
+        <div class="sk-shell">
+          <Navbar route={current} onNavigate={navigate} />
+          <main id="main-content" tabIndex={-1}>
+            <HubIndexPage hubKind={hubKind} onNavigate={navigate} />
+          </main>
+          <Footer locale={current.locale} onNavigate={navigate} />
+        </div>
+      ),
+      outlet
+    );
+  }
+
+  if (current.kind === "authority" && current.slug) {
+    const pageData = getAuthorityPageBySlug(current.slug);
+    if (pageData) {
+      return mount(
+        () => (
+          <div class="sk-shell">
+            <Navbar route={current} onNavigate={navigate} />
+            <main id="main-content" tabIndex={-1}>
+              <AuthorityPage data={pageData} onNavigate={navigate} />
+            </main>
+            <Footer locale={current.locale} onNavigate={navigate} />
+          </div>
+        ),
+        outlet
+      );
+    }
   }
 
   if (current.kind === "contact") {
@@ -97,7 +184,7 @@ function mountRouteView(
           <main id="main-content" tabIndex={-1}>
             <ContactPage locale={current.locale} />
           </main>
-          <Footer locale={current.locale} />
+          <Footer locale={current.locale} onNavigate={navigate} />
         </div>
       ),
       outlet
@@ -111,7 +198,7 @@ function mountRouteView(
         <main id="main-content" tabIndex={-1}>
           <HomePage locale={current.locale} onNavigate={navigate} />
         </main>
-        <Footer locale={current.locale} />
+        <Footer locale={current.locale} onNavigate={navigate} />
       </div>
     ),
     outlet

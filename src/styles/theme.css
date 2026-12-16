@@ -1261,6 +1261,31 @@ html[lang="ar"] .sk-section-dark .sk-outlined {
   min-width: 0;
 }
 
+.sk-tool-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 2px solid var(--sk-fg);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-bg);
+}
+
+.sk-mono {
+  font-family: var(--sk-font-mono);
+  font-size: 0.875rem;
+}
+
+.sk-code-block {
+  margin: 1rem 0 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--sk-radius-sm);
+  background: #09090b;
+  color: #f4f4f5;
+  font-family: var(--sk-font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  border: 1px solid #27272a;
+}
+
 .sk-hidden {
   display: none !important;
 }

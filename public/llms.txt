@@ -1,0 +1,32 @@
+# Sanu Khan — Senior Solutions Architect, Tech Lead & Creator of ZaakiyJS (Dubai, UAE)
+
+> Dubai-based Senior Solutions Architect and Technical Lead with 13+ years designing enterprise integrations (SAP, PIM, Shopify, Kibo, Kafka, Azure), distributed systems, multi-tenant SaaS, production RAG/agentic workflows, and the ZaakiyJS compiler-first TypeScript framework.
+
+## Core & Professional Positioning
+- [Home](https://www.sanukhan.dev/)
+- [About Sanu Khan](https://www.sanukhan.dev/about)
+- [Solutions Architect Dubai](https://www.sanukhan.dev/solutions-architect-dubai)
+- [Technical Lead UAE](https://www.sanukhan.dev/technical-lead-uae)
+- [Software Architecture Consultant](https://www.sanukhan.dev/software-architecture-consultant)
+- [Enterprise Solutions Architect](https://www.sanukhan.dev/enterprise-solutions-architect)
+- [Backend Architect Dubai](https://www.sanukhan.dev/backend-architect-dubai)
+- [Engineering Leadership](https://www.sanukhan.dev/engineering-leadership)
+- [Resume](https://www.sanukhan.dev/resume)
+- [FAQ](https://www.sanukhan.dev/faq)
+- [Contact](https://www.sanukhan.dev/contact)
+
+## Services & Industries
+- [Services Hub](https://www.sanukhan.dev/services)
+- [API Integration Services](https://www.sanukhan.dev/api-integration-services)
+- [Industries Hub](https://www.sanukhan.dev/industries): Retail, Aviation, Automotive, Real Estate, Healthcare
+
+## Case Studies & Open Source
+- [Engineering Case Studies](https://www.sanukhan.dev/projects)
+- [ZaakiyJS Open-Source Framework](https://www.sanukhan.dev/open-source/zaakiyjs)
+
+## Knowledge, Blog & Free Developer Tools
+- [Knowledge Hub](https://www.sanukhan.dev/knowledge)
+- [Engineering Blog](https://www.sanukhan.dev/blog)
+- [Developer Tools](https://www.sanukhan.dev/tools)
+- [RSS Feed](https://www.sanukhan.dev/rss.xml)
+- [XML Sitemap](https://www.sanukhan.dev/sitemap.xml)

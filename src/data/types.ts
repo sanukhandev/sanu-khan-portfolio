@@ -135,11 +135,26 @@ export interface GithubRepo {
   docsUrl: string | null;
 }
 
-export type RouteKind = "home" | "about" | "work" | "case-study" | "writing" | "contact";
+export type RouteKind =
+  | "home"
+  | "about"
+  | "work"
+  | "case-study"
+  | "writing"
+  | "contact"
+  | "projects"
+  | "project-detail"
+  | "blog"
+  | "blog-article"
+  | "tools"
+  | "tool-detail"
+  | "authority"
+  | "hub";
 
 export interface ParsedRoute {
   locale: Locale;
   kind: RouteKind;
   slug?: string;
+  hubKind?: "services" | "industries" | "knowledge" | "open-source" | "faq" | "resume";
   pathname: string;
 }

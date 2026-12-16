@@ -1,7 +1,8 @@
 import { CaseStudyDiagram } from "../components/FigmaIllustrations";
 import { ExternalIcon } from "../components/Icons";
 import { bindSafeHref } from "../components/SafeLink";
-import { CASE_STUDIES, getCaseStudyBySlug } from "../data/case-studies";
+import { CASE_STUDIES } from "../data/case-studies";
+import { getProjectByAnySlug } from "../data/legacy-projects";
 import { formatLocalizedDate, getRelatedArticles } from "../data/content-feeds";
 import { pickText, STATUS_LABELS, UI_COPY } from "../data/i18n";
 import type { Locale } from "../data/types";
@@ -16,7 +17,7 @@ export interface CaseStudyPageProps {
 export function CaseStudyPage(props: CaseStudyPageProps) {
   const { slug, locale, onNavigate } = props;
   const copy = UI_COPY[locale];
-  const cs = getCaseStudyBySlug(slug) ?? CASE_STUDIES[0]!;
+  const cs = getProjectByAnySlug(slug) ?? CASE_STUDIES[0]!;
   const currentIdx = CASE_STUDIES.findIndex((c) => c.slug === cs.slug);
   const prevStudy = currentIdx > 0 ? CASE_STUDIES[currentIdx - 1] : undefined;
   const nextStudy = currentIdx >= 0 && currentIdx < CASE_STUDIES.length - 1 ? CASE_STUDIES[currentIdx + 1] : undefined;
