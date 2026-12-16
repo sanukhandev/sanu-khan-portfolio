@@ -8,4 +8,6 @@ if (!target) {
   throw new Error("Missing #app mount container");
 }
 
+// Clear initial zero-JS SEO fallback before mounting live ZaakiyJS app
+target.textContent = "";
 mount(() => <App />, target);
