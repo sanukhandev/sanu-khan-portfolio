@@ -28,6 +28,12 @@ export interface SeoRegistryEntry {
   enUrl?: string;
   arUrl?: string;
   structuredData: StructuredData[];
+  initialContent?: {
+    heading: string;
+    intro: string;
+    sections: { heading: string; text?: string; bullets?: readonly string[] }[];
+    links: readonly { label: string; href: string }[];
+  };
 }
 
 export const PERSON_ENTITY_ID = `${SITE_URL}/#person`;
@@ -161,6 +167,18 @@ export function resolveSeoEntry(route: ParsedRoute): SeoRegistryEntry {
       pageType: "Article",
       primaryTopic: cs.title.en,
       searchIntent: "Preserved legacy case study",
+      ...(route.slug === "automotive-omnichannel-platform" ? {
+        initialContent: {
+          heading: cs.title.en,
+          intro: cs.overview.en,
+          sections: [
+            { heading: "Customer and showroom problem", text: cs.businessProblem.en },
+            { heading: "Platform architecture", text: cs.architectureSummary.en },
+            { heading: "Outcomes", bullets: cs.outcomes.en }
+          ],
+          links: [{ label: "More automotive engineering work", href: "/industries/automotive" }]
+        }
+      } : {}),
       audience: "Enterprise stakeholders & technical evaluators",
       priority: 0.88,
       publishedAt: cs.publishedAt,
@@ -321,6 +339,19 @@ export function resolveSeoEntry(route: ParsedRoute): SeoRegistryEntry {
       ogType: "website",
       socialImage,
       pageType: isZaakiy ? "SoftwareApplication" : isService ? "Service" : "WebPage",
+      ...(["/api-integration-services", "/services/spfx-development"].includes(page.slug) ? {
+        initialContent: {
+          heading: page.title,
+          intro: page.summary,
+          sections: [
+            { heading: page.problemHeading, text: page.problemBody },
+            { heading: page.approachHeading, bullets: page.approachPoints },
+            { heading: page.architectureHeading, bullets: page.architecturePoints },
+            { heading: page.deliverablesHeading, bullets: page.deliverables }
+          ],
+          links: page.evidenceLinks
+        }
+      } : {}),
       primaryTopic: page.primaryTopic,
       searchIntent: page.searchIntent,
       audience: page.audience,

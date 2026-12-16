@@ -132,6 +132,20 @@ for (const route of MANDATORY_PRESERVED_URLS) {
   }
 }
 
+// Confirm the priority pages expose their own evidence and links before JavaScript runs.
+const priorityPages = [
+  ["/api-integration-services", ["Contract-first, event-driven integration", "/projects/enterprise-retail-integration"]],
+  ["/services/spfx-development", ["Microsoft 365 engineering", "/work/digital-workplace-microsoft-365"]],
+  ["/projects/automotive-omnichannel-platform", ["Customer and showroom problem", "MongoDB", "/industries/automotive"]]
+];
+for (const [route, signals] of priorityPages) {
+  const html = await readFile(routeToHtmlPath(route), "utf8");
+  const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
+  for (const signal of signals) {
+    if (!main.includes(signal)) failures.push(`Missing priority HTML for ${route}: ${signal}`);
+  }
+}
+
 if (failures.length > 0) {
   console.error(`[validate-seo] FAILED with ${failures.length} issue(s):`);
   for (const f of failures) console.error(`  - ${f}`);

@@ -19,6 +19,19 @@ function escapeAttr(value) {
     .replaceAll(">", "&gt;");
 }
 
+function renderInitialContent(entry) {
+  const content = entry.initialContent;
+  if (!content) return `<h1>${escapeAttr(entry.title)}</h1><p>${escapeAttr(entry.description)}</p>`;
+  const sections = content.sections.map(({ heading, text, bullets }) =>
+    `<section><h2>${escapeAttr(heading)}</h2>${text ? `<p>${escapeAttr(text)}</p>` : ""}${bullets?.length ? `<ul>${bullets.map((item) => `<li>${escapeAttr(item)}</li>`).join("")}</ul>` : ""}</section>`
+  ).join("");
+  const links = content.links.filter(({ href }) => /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(href));
+  const evidence = links.length
+    ? `<section><h2>Related work</h2><ul>${links.map(({ label, href }) => `<li><a href="${escapeAttr(href)}">${escapeAttr(label)}</a></li>`).join("")}</ul></section>`
+    : "";
+  return `<article><h1>${escapeAttr(content.heading)}</h1><p>${escapeAttr(content.intro)}</p>${sections}${evidence}</article>`;
+}
+
 function buildRouteHtml(baseHtml, entry) {
   const dir = entry.locale === "ar" ? "rtl" : "ltr";
   const ogLocale = entry.locale === "ar" ? "ar_AE" : "en_US";
@@ -33,7 +46,7 @@ function buildRouteHtml(baseHtml, entry) {
       : "";
 
   // Initial server-rendered semantic primary content inside #app for zero-JS crawlers & AEO/GEO
-  const ssrFallback = `<div id="app"><main style="max-width:960px;margin:0 auto;padding:2rem 1rem;font-family:Sora,system-ui,sans-serif"><h1>${escapeAttr(entry.title)}</h1><p>${escapeAttr(entry.description)}</p><nav aria-label="Primary links"><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/projects">Projects</a> · <a href="/industries">Industries</a> · <a href="/knowledge">Knowledge</a> · <a href="/blog">Blog</a> · <a href="/tools">Tools</a> · <a href="/open-source/zaakiyjs">ZaakiyJS</a> · <a href="/contact">Contact</a></nav></main></div>`;
+  const ssrFallback = `<div id="app"><main style="max-width:960px;margin:0 auto;padding:2rem 1rem;font-family:Sora,system-ui,sans-serif">${renderInitialContent(entry)}<nav aria-label="Primary links"><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/projects">Projects</a> · <a href="/industries">Industries</a> · <a href="/knowledge">Knowledge</a> · <a href="/blog">Blog</a> · <a href="/tools">Tools</a> · <a href="/open-source/zaakiyjs">ZaakiyJS</a> · <a href="/contact">Contact</a></nav></main></div>`;
 
   let html = baseHtml
     .replace(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${entry.locale}" dir="${dir}">`)
