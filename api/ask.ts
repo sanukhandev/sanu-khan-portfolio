@@ -1,9 +1,101 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Modality } from "@google/genai";
 import { buildGroundedFallbackReply, hybridRetrieve } from "../src/lib/hybrid-retrieval";
 
+const DEFAULT_MODEL = "gemini-4-live";
+const LIVE_TIMEOUT_MS = 12_000;
 const RATE_WINDOW_MS = 5 * 60 * 1000;
 const RATE_MAX_REQUESTS = 20;
 const rateBuckets = new Map<string, number[]>();
+
+async function generateWithLiveSession(
+  apiKey: string,
+  model: string,
+  systemInstruction: string,
+  prompt: string
+): Promise<string> {
+  const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
+
+  return new Promise<string>((resolve, reject) => {
+    let settled = false;
+    let sessionRef: { close: () => void } | null = null;
+    const chunks: string[] = [];
+
+    const finish = (err?: Error): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        sessionRef?.close();
+      } catch {
+        // Ignore socket close errors after turn completion
+      }
+      if (err) {
+        reject(err);
+      } else {
+        resolve(chunks.join("").trim());
+      }
+    };
+
+    const timer = setTimeout(() => {
+      const partial = chunks.join("").trim();
+      if (partial) {
+        finish();
+      } else {
+        finish(new Error("Gemini Live session timed out"));
+      }
+    }, LIVE_TIMEOUT_MS);
+
+    ai.live
+      .connect({
+        model,
+        config: {
+          responseModalities: [Modality.TEXT],
+          systemInstruction,
+          temperature: 0.35,
+          maxOutputTokens: 320
+        },
+        callbacks: {
+          onmessage: (message) => {
+            const parts = message.serverContent?.modelTurn?.parts;
+            if (Array.isArray(parts)) {
+              for (const part of parts) {
+                if (typeof part.text === "string" && part.text.length > 0) {
+                  chunks.push(part.text);
+                }
+              }
+            }
+            if (message.serverContent?.turnComplete) {
+              finish();
+            }
+          },
+          onerror: (event) => {
+            finish(new Error(event?.message || "Gemini Live WebSocket error"));
+          },
+          onclose: () => {
+            if (!settled) {
+              const text = chunks.join("").trim();
+              if (text) finish();
+              else finish(new Error("Gemini Live session closed before response"));
+            }
+          }
+        }
+      })
+      .then((session) => {
+        if (settled) {
+          session.close();
+          return;
+        }
+        sessionRef = session;
+        session.sendClientContent({
+          turns: [{ role: "user", parts: [{ text: prompt }] }],
+          turnComplete: true
+        });
+      })
+      .catch((err) => {
+        finish(err instanceof Error ? err : new Error("Failed to open Gemini Live session"));
+      });
+  });
+}
 
 interface VercelRequest {
   method?: string;
@@ -101,19 +193,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   const prompt = `${historyText ? `Recent conversation:\n${historyText}\n\n` : ""}Context:\n${contextBlock || "(No matching portfolio context found)"}\n\nQuestion: ${question}`;
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-    const response = await ai.models.generateContent({
-      model,
-      contents: prompt,
-      config: {
-        systemInstruction,
-        temperature: 0.35,
-        maxOutputTokens: 320
-      }
-    });
+    const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+    let answer: string | undefined;
 
-    const answer = response.text?.trim();
+    if (model.toLowerCase().includes("live")) {
+      answer = await generateWithLiveSession(apiKey, model, systemInstruction, prompt);
+    } else {
+      const ai = new GoogleGenAI({ apiKey });
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          systemInstruction,
+          temperature: 0.35,
+          maxOutputTokens: 320
+        }
+      });
+      answer = response.text?.trim();
+    }
+
     if (!answer) {
       throw new Error("Empty model response");
     }
@@ -121,7 +219,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     res.status(200).json({
       answer,
       sources,
-      mode: "gemini-hybrid"
+      mode: model.toLowerCase().includes("live") ? "gemini-live-hybrid" : "gemini-hybrid"
     });
   } catch {
     // Graceful degradation to grounded hybrid retrieval response
