@@ -1,0 +1,51 @@
+{
+  "syncedAt": "2026-12-16T09:57:44.514Z",
+  "source": "https://github.com/sanukhandev",
+  "repos": [
+    {
+      "name": "zaakiyjs",
+      "description": "Compiler-first TypeScript/TSX frontend framework combining fine-grained signals, native DOM rendering, and hierarchical ownership.",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-11-10T08:01:11Z",
+      "url": "https://github.com/sanukhandev/zaakiyjs",
+      "docsUrl": "https://zaakiy-js-home.vercel.app"
+    },
+    {
+      "name": "zaakiyJs-home",
+      "description": "Official documentation and showcase website for ZaakiyJS, built with ZaakiyJS itself.",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-12-15T13:00:08Z",
+      "url": "https://github.com/sanukhandev/zaakiyJs-home",
+      "docsUrl": "https://zaakiy-js-home.vercel.app"
+    },
+    {
+      "name": "ai-service-agent",
+      "description": "Conversational AI service assistant architecture for structured requirement gathering and controlled workflow execution.",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-11-13T09:59:06Z",
+      "url": "https://github.com/sanukhandev/ai-service-agent",
+      "docsUrl": null
+    },
+    {
+      "name": "bm-main",
+      "description": "Multi-branch real-estate ERP (Laravel 12 + Angular 21) with property master data, agreements, accounting, and AI-assisted reporting.",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-11-24T13:25:05Z",
+      "url": "https://github.com/sanukhandev/bm-main",
+      "docsUrl": null
+    },
+    {
+      "name": "sanukhandev.github.io",
+      "description": "Previous personal portfolio website and engineering resource archive.",
+      "language": "TypeScript",
+      "stars": 2,
+      "updatedAt": "2026-10-22T17:04:06Z",
+      "url": "https://github.com/sanukhandev/sanukhandev.github.io",
+      "docsUrl": "https://www.sanukhan.dev"
+    }
+  ]
+}

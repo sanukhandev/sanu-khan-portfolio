@@ -1,0 +1,110 @@
+{
+  "headers": [
+    {
+      "source": "/assets/(.*\\.js)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*\\.css)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/css; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/((?!assets/).*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "sanukhan.dev" }],
+      "destination": "https://www.sanukhan.dev/$1",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/projects/enterprise-retail-integration",
+      "destination": "/work/enterprise-retail-integration",
+      "permanent": true
+    },
+    {
+      "source": "/projects/real-estate-erp-architecture",
+      "destination": "/work/ai-ops-real-estate-erp",
+      "permanent": true
+    },
+    {
+      "source": "/projects/zaakiy-v3rse",
+      "destination": "/work/zaakiyverse",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
+      "source": "/software-engineer-uae",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/nodejs-developer-uae",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/react-developer-dubai",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/api-integration-services",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/full-stack-consultant-uae",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/((?!api/|assets/|favicon|robots\\.txt|sitemap\\.xml|Sanu-Khan-Resume\\.pdf).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
