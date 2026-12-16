@@ -59,9 +59,11 @@ async function syncDevArticles() {
   const outPath = path.join(outDir, "dev-articles.json");
   try {
     const allArticles = [];
+    const cacheBust = Date.now();
     for (let page = 1; page <= 3; page += 1) {
-      const url = `https://dev.to/api/articles?username=${encodeURIComponent(DEV_USERNAME)}&per_page=30&page=${page}`;
+      const url = `https://dev.to/api/articles?username=${encodeURIComponent(DEV_USERNAME)}&per_page=100&page=${page}&_=${cacheBust}`;
       const res = await fetch(url, {
+        cache: "no-store",
         headers: {
           Accept: "application/vnd.forem.api-v1+json",
           "User-Agent": "sanukhan-portfolio-sync"
@@ -73,7 +75,7 @@ async function syncDevArticles() {
       const batch = await res.json();
       if (!Array.isArray(batch) || batch.length === 0) break;
       allArticles.push(...batch);
-      if (batch.length < 30) break;
+      if (batch.length < 100) break;
     }
 
     const normalized = allArticles.map((item) => ({

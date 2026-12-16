@@ -1,0 +1,79 @@
+name: Daily DEV.to & GitHub Content Sync
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC (08:00 AM Dubai / GST)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync DEV.to articles & GitHub repos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm sync:data
+
+      - name: Detect meaningful content changes (ignoring syncedAt)
+        id: changes
+        run: |
+          node --input-type=module -e '
+            import { execSync } from "node:child_process";
+            import fs from "node:fs";
+
+            const files = [
+              "src/data/generated/dev-articles.json",
+              "src/data/generated/github-repos.json"
+            ];
+
+            let changed = false;
+            for (const file of files) {
+              const prev = JSON.parse(execSync(`git show HEAD:${file}`, { encoding: "utf8" }));
+              const next = JSON.parse(fs.readFileSync(file, "utf8"));
+              delete prev.syncedAt;
+              delete next.syncedAt;
+              if (JSON.stringify(prev) !== JSON.stringify(next)) {
+                changed = true;
+                console.log("Content changed in:", file);
+              }
+            }
+
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
+          '
+
+      - name: Rebuild retrieval bundle & verify SEO quality gate
+        if: steps.changes.outputs.changed == 'true'
+        run: pnpm check
+
+      - name: Commit & push updated content to main
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/generated/dev-articles.json src/data/generated/github-repos.json api/_generated/hybrid-retrieval.js
+          git commit -m "chore(sync): update DEV.to articles and GitHub repos"
+          git push origin main

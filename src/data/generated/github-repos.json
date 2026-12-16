@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T09:57:44.514Z",
+  "syncedAt": "2026-12-16T11:33:13.955Z",
   "source": "https://github.com/sanukhandev",
   "repos": [
     {
@@ -37,15 +37,6 @@
       "updatedAt": "2026-11-24T13:25:05Z",
       "url": "https://github.com/sanukhandev/bm-main",
       "docsUrl": null
-    },
-    {
-      "name": "sanukhandev.github.io",
-      "description": "Previous personal portfolio website and engineering resource archive.",
-      "language": "TypeScript",
-      "stars": 2,
-      "updatedAt": "2026-10-22T17:04:06Z",
-      "url": "https://github.com/sanukhandev/sanukhandev.github.io",
-      "docsUrl": "https://www.sanukhan.dev"
     }
   ]
 }

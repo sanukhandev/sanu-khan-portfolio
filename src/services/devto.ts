@@ -69,10 +69,12 @@ export async function fetchDevToArticles(
 
   try {
     const collected: LiveDevArticle[] = [];
+    const bust = forceRefresh ? `&_=${Date.now()}` : "";
     for (let page = 1; page <= 3; page += 1) {
-      const endpoint = `https://dev.to/api/articles?username=${encodeURIComponent(DEV_USERNAME)}&per_page=30&page=${page}`;
+      const endpoint = `https://dev.to/api/articles?username=${encodeURIComponent(DEV_USERNAME)}&per_page=100&page=${page}${bust}`;
       const res = await fetch(endpoint, {
         signal,
+        cache: forceRefresh ? "no-store" : "default",
         headers: {
           Accept: "application/vnd.forem.api-v1+json"
         }
@@ -87,7 +89,7 @@ export async function fetchDevToArticles(
           collected.push(normalizeDevApiItem(item as Record<string, unknown>));
         }
       }
-      if (batch.length < 30) break;
+      if (batch.length < 100) break;
     }
 
     if (collected.length > 0) {

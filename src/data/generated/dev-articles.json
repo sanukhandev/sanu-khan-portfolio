@@ -1,7 +1,17 @@
 {
-  "syncedAt": "2026-12-16T09:57:44.373Z",
+  "syncedAt": "2026-12-16T11:33:13.947Z",
   "source": "https://dev.to/sanukhandev",
   "articles": [
+    {
+      "id": 5282423,
+      "title": "Introducing ZaakiyJS: A Compiler-First, Signal-Driven TypeScript Framework",
+      "description": "Why I built ZaakiyJS, how its compiler and native DOM reactivity work, and what its modular architecture, SSR, SEO, and developer tooling offer.",
+      "url": "https://dev.to/sanukhandev/introducing-zaakiyjs-a-compiler-first-signal-driven-typescript-framework-1oli",
+      "coverImage": null,
+      "publishedAt": "2026-12-16T11:20:48Z",
+      "readingTimeMinutes": 7,
+      "tags": []
+    },
     {
       "id": 4936397,
       "title": "Gemini 4 Carbon: AI Can Find, Exploit and Patch Vulnerabilities. Are We Ready?",
