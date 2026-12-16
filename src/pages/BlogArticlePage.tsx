@@ -1,7 +1,10 @@
+import { onMount } from "@zaakiyjs/core";
+import { signal } from "@zaakiyjs/signals";
 import { ExternalIcon } from "../components/Icons";
 import { bindSafeHref } from "../components/SafeLink";
 import { ALL_BLOG_ARTICLES, getBlogArticleBySlug } from "../data/blog-posts";
 import { formatLocalizedDate } from "../data/content-feeds";
+import { extractMarkdownBlocks, fetchDevToArticleDetail } from "../services/devto";
 
 export interface BlogArticlePageProps {
   readonly slug: string;
@@ -24,6 +27,41 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
   const updatedText = formatLocalizedDate(article.updatedAt, "en");
   const hasExternal = Boolean(article.canonicalExternalUrl);
   const externalUrl = article.canonicalExternalUrl ?? "https://dev.to/sanukhandev";
+  const liveLoaded = signal(false);
+
+  onMount(() => {
+    if (!hasExternal) return;
+    const controller = new AbortController();
+    void fetchDevToArticleDetail(article.slug, controller.signal).then((detail) => {
+      if (controller.signal.aborted || !detail) return;
+      const container = document.getElementById("sk-live-dev-body");
+      if (!container) return;
+      const blocks = extractMarkdownBlocks(detail.bodyMarkdown);
+      container.textContent = "";
+      for (const blk of blocks) {
+        if (blk.kind === "heading") {
+          const h = document.createElement("h2");
+          h.textContent = blk.text;
+          container.appendChild(h);
+        } else if (blk.kind === "code") {
+          const pre = document.createElement("pre");
+          pre.className = "sk-code-block";
+          const code = document.createElement("code");
+          code.textContent = blk.text;
+          pre.appendChild(code);
+          container.appendChild(pre);
+        } else {
+          const p = document.createElement("p");
+          p.textContent = blk.text;
+          container.appendChild(p);
+        }
+      }
+      liveLoaded.value = true;
+    });
+    return () => {
+      controller.abort();
+    };
+  });
 
   const go = (event: MouseEvent, path: string) => {
     event.preventDefault();
@@ -85,6 +123,11 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
               </pre>
             </div>
           ))}
+
+          <div
+            id="sk-live-dev-body"
+            class={liveLoaded.value ? "sk-cs-block sk-prose" : "sk-hidden"}
+          />
 
           <div class={hasExternal ? "sk-cs-sidecard" : "sk-hidden"}>
             <h3>Original Publication</h3>

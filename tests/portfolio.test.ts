@@ -17,6 +17,7 @@ import {
 import { buildPath, parseRoute, switchLocalePath } from "../src/router/routes";
 import { getRouteSeoData } from "../src/seo/head";
 import { getMasterSeoInventory, PERSON_ENTITY_ID } from "../src/seo/registry";
+import { extractMarkdownBlocks, normalizeDevApiItem } from "../src/services/devto";
 
 describe("Routing, bilingual localization & legacy URL preservation", () => {
   it("parses English, Arabic, legacy, positioning, service, industry, knowledge, blog and tool routes", () => {
@@ -149,5 +150,29 @@ describe("Master SEO registry, entity graph & @zaakiyjs/seo sitemap", () => {
       sitemaps: [`${SITE_URL}/sitemap.xml`]
     });
     expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
+  });
+});
+
+describe("DEV.to API service", () => {
+  it("normalizes DEV.to API payloads and safely parses markdown blocks", () => {
+    const normalized = normalizeDevApiItem({
+      id: 42,
+      title: "Test Post",
+      description: "Summary text",
+      url: "https://dev.to/sanukhandev/test-post-123",
+      cover_image: "https://media.dev.to/cover.png",
+      published_at: "2026-10-28T00:00:00Z",
+      reading_time_minutes: 5,
+      tag_list: ["ai", "rag"],
+      public_reactions_count: 14,
+      comments_count: 3
+    });
+    expect(normalized.slug).toBe("test-post-123");
+    expect(normalized.reactionsCount).toBe(14);
+    expect(normalized.tags).toEqual(["ai", "rag"]);
+
+    const blocks = extractMarkdownBlocks("# Heading\n\nParagraph text.\n\n```ts\nconst x = 1;\n```");
+    expect(blocks.map((b) => b.kind)).toEqual(["heading", "paragraph", "code"]);
+    expect(blocks[2]?.text).toBe("const x = 1;");
   });
 });

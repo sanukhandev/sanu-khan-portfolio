@@ -9,12 +9,12 @@ import type { ParsedRoute } from "./data/types";
 import { AboutPage } from "./pages/AboutPage";
 import { AuthorityPage, HubIndexPage } from "./pages/AuthorityPage";
 import { BlogArticlePage } from "./pages/BlogArticlePage";
+import { BlogPage } from "./pages/BlogPage";
 import { CaseStudyPage } from "./pages/CaseStudyPage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { ToolsIndexPage, ToolWorkbenchPage } from "./pages/ToolsPage";
 import { WorkPage } from "./pages/WorkPage";
-import { WritingPage } from "./pages/WritingPage";
 import { parseRoute, saveLocalePreference } from "./router/routes";
 import { syncDocumentHead } from "./seo/head";
 
@@ -85,7 +85,7 @@ function mountRouteView(
         <div class="sk-shell">
           <Navbar route={current} onNavigate={navigate} />
           <main id="main-content" tabIndex={-1}>
-            <WritingPage locale={current.locale} onNavigate={navigate} />
+            <BlogPage locale={current.locale} onNavigate={navigate} />
           </main>
           <Footer locale={current.locale} onNavigate={navigate} />
         </div>
