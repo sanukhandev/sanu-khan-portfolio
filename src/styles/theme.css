@@ -1858,6 +1858,22 @@ html[dir="rtl"] .sk-scroll-progress {
   cursor: not-allowed;
 }
 
+.sk-ask-footer {
+  padding: 0.45rem 0.85rem 0.55rem;
+  border-block-start: 1px solid var(--sk-border-soft);
+  background: #fafafa;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--sk-muted);
+}
+
+.sk-anta-brand {
+  font-family: "Anta", var(--sk-font-sans);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--sk-fg);
+}
+
 .sk-hidden {
   display: none !important;
 }

@@ -202,9 +202,6 @@ export function AskSanuWidget(props: AskSanuWidgetProps) {
               <div style={{ fontWeight: "700", fontSize: "0.95rem", lineHeight: "1.2" }}>
                 {isAr ? "اسأل سانو" : "Ask Sanu"}
               </div>
-              <div style={{ fontSize: "0.75rem", color: "#a1a1aa" }}>
-                {isAr ? "بحث هجين + Gemini" : "Hybrid Retrieval · Gemini"}
-              </div>
             </div>
           </div>
           <button
@@ -266,6 +263,11 @@ export function AskSanuWidget(props: AskSanuWidgetProps) {
             {isAr ? "إرسال" : "Send"}
           </button>
         </form>
+
+        <div class="sk-ask-footer">
+          <span>{isAr ? "مدعوم بواسطة " : "Powered by "}</span>
+          <span class="sk-anta-brand" dir="ltr">ZaakiyV3RSE</span>
+        </div>
       </div>
 
       <button
