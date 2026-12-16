@@ -18,6 +18,7 @@ import { buildPath, parseRoute, switchLocalePath } from "../src/router/routes";
 import { getRouteSeoData } from "../src/seo/head";
 import { getMasterSeoInventory, PERSON_ENTITY_ID } from "../src/seo/registry";
 import { extractMarkdownBlocks, normalizeDevApiItem } from "../src/services/devto";
+import { parseInlineTokens, parseMarkdown, tokenizeCodeLine } from "../src/utils/markdown";
 
 describe("Routing, bilingual localization & legacy URL preservation", () => {
   it("parses English, Arabic, legacy, positioning, service, industry, knowledge, blog and tool routes", () => {
@@ -174,5 +175,17 @@ describe("DEV.to API service", () => {
     const blocks = extractMarkdownBlocks("# Heading\n\nParagraph text.\n\n```ts\nconst x = 1;\n```");
     expect(blocks.map((b) => b.kind)).toEqual(["heading", "paragraph", "code"]);
     expect(blocks[2]?.text).toBe("const x = 1;");
+
+    const rich = parseMarkdown("## Title\n\n> Quoted insight\n\n- Item A\n- Item B\n\n```ts\nconst ok = true;\n```");
+    expect(rich.map((b) => b.kind)).toEqual(["heading", "blockquote", "list", "code"]);
+    const inlines = parseInlineTokens("Use `Reflect.get` with **Proxy** on [DEV](https://dev.to)");
+    expect(inlines.map((t) => t.kind)).toContain("code");
+    expect(inlines.map((t) => t.kind)).toContain("bold");
+    expect(inlines.map((t) => t.kind)).toContain("link");
+
+    const codeTokens = tokenizeCodeLine('const count = 42; // test');
+    expect(codeTokens.some((t) => t.kind === "keyword" && t.text === "const")).toBe(true);
+    expect(codeTokens.some((t) => t.kind === "number" && t.text === "42")).toBe(true);
+    expect(codeTokens.some((t) => t.kind === "comment")).toBe(true);
   });
 });

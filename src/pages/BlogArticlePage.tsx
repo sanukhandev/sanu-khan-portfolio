@@ -4,7 +4,8 @@ import { ExternalIcon } from "../components/Icons";
 import { bindSafeHref } from "../components/SafeLink";
 import { ALL_BLOG_ARTICLES, getBlogArticleBySlug } from "../data/blog-posts";
 import { formatLocalizedDate } from "../data/content-feeds";
-import { extractMarkdownBlocks, fetchDevToArticleDetail } from "../services/devto";
+import { fetchDevToArticleDetail } from "../services/devto";
+import { renderMacCodeBlock, renderMarkdownToElement } from "../utils/markdown";
 
 export interface BlogArticlePageProps {
   readonly slug: string;
@@ -27,35 +28,30 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
   const updatedText = formatLocalizedDate(article.updatedAt, "en");
   const hasExternal = Boolean(article.canonicalExternalUrl);
   const externalUrl = article.canonicalExternalUrl ?? "https://dev.to/sanukhandev";
+
   const liveLoaded = signal(false);
+  const liveReactions = signal(0);
+  const liveComments = signal(0);
 
   onMount(() => {
+    // Render macOS VS Code GitHub Dark code blocks for static/enhanced sections
+    sections.forEach((sec) => {
+      if (!sec.hasCode) return;
+      const slot = document.getElementById(`sk-code-slot-${sec.id}`);
+      if (!slot) return;
+      slot.textContent = "";
+      slot.appendChild(renderMacCodeBlock(sec.code, "typescript"));
+    });
+
     if (!hasExternal) return;
     const controller = new AbortController();
     void fetchDevToArticleDetail(article.slug, controller.signal).then((detail) => {
       if (controller.signal.aborted || !detail) return;
       const container = document.getElementById("sk-live-dev-body");
       if (!container) return;
-      const blocks = extractMarkdownBlocks(detail.bodyMarkdown);
-      container.textContent = "";
-      for (const blk of blocks) {
-        if (blk.kind === "heading") {
-          const h = document.createElement("h2");
-          h.textContent = blk.text;
-          container.appendChild(h);
-        } else if (blk.kind === "code") {
-          const pre = document.createElement("pre");
-          pre.className = "sk-code-block";
-          const code = document.createElement("code");
-          code.textContent = blk.text;
-          pre.appendChild(code);
-          container.appendChild(pre);
-        } else {
-          const p = document.createElement("p");
-          p.textContent = blk.text;
-          container.appendChild(p);
-        }
-      }
+      renderMarkdownToElement(container, detail.bodyMarkdown);
+      liveReactions.value = detail.reactionsCount;
+      liveComments.value = detail.commentsCount;
       liveLoaded.value = true;
     });
     return () => {
@@ -71,7 +67,7 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
   return (
     <article>
       <header class="sk-cs-hero sk-dark">
-        <div class="sk-container" style={{ maxWidth: "960px", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+        <div class="sk-container" style={{ maxWidth: "900px", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
           <div>
             <a
               href="/blog"
@@ -86,6 +82,12 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
             <span class="sk-badge">Published {dateText}</span>
             <span class="sk-badge">Updated {updatedText}</span>
             <span class="sk-badge">{article.readingTimeMinutes} min read</span>
+            <span class={liveReactions.value > 0 ? "sk-badge" : "sk-hidden"}>
+              ♥ {liveReactions.value}
+            </span>
+            <span class={liveComments.value > 0 ? "sk-badge" : "sk-hidden"}>
+              💬 {liveComments.value}
+            </span>
           </div>
           <h1 class="sk-display sk-display-bold" style={{ color: "#ffffff" }}>{article.title}</h1>
           <p style={{ margin: "0", fontSize: "1.1rem", color: "#d4d4d8", maxWidth: "66ch" }}>
@@ -100,7 +102,7 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
       </header>
 
       <section class="sk-section">
-        <div class="sk-container" style={{ maxWidth: "960px", display: "flex", flexDirection: "column", gap: "2.25rem" }}>
+        <div class="sk-container" style={{ maxWidth: "900px", display: "flex", flexDirection: "column", gap: "2rem" }}>
           <div class="sk-cs-sidecard">
             <h3>Key Engineering Takeaways</h3>
             <ul style={{ margin: "0", paddingInlineStart: "1.2rem", display: "flex", flexDirection: "column", gap: "0.5rem", color: "var(--sk-neutral)" }}>
@@ -110,29 +112,31 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
             </ul>
           </div>
 
-          {sections.map((sec) => (
-            <div key={sec.id} class="sk-cs-block">
-              <h2>{sec.heading}</h2>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-                {sec.paragraphs.map((p) => (
-                  <p key={p.id}>{p.text}</p>
-                ))}
+          {/* Static / enhanced sections (shown for original articles or while DEV.to markdown loads) */}
+          <div class={liveLoaded.value && article.source === "dev" ? "sk-hidden" : "sk-md-article"}>
+            {sections.map((sec) => (
+              <div key={sec.id} class="sk-cs-block">
+                <h2>{sec.heading}</h2>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                  {sec.paragraphs.map((p) => (
+                    <p key={p.id}>{p.text}</p>
+                  ))}
+                </div>
+                <div id={`sk-code-slot-${sec.id}`} class={sec.hasCode ? "" : "sk-hidden"} />
               </div>
-              <pre class={sec.hasCode ? "sk-code-block" : "sk-hidden"}>
-                <code>{sec.code}</code>
-              </pre>
-            </div>
-          ))}
+            ))}
+          </div>
 
+          {/* Full DEV.to Markdown article body with DEV.to typography & macOS VS Code GitHub Dark code blocks */}
           <div
             id="sk-live-dev-body"
-            class={liveLoaded.value ? "sk-cs-block sk-prose" : "sk-hidden"}
+            class={liveLoaded.value ? "sk-md-article" : "sk-hidden"}
           />
 
           <div class={hasExternal ? "sk-cs-sidecard" : "sk-hidden"}>
-            <h3>Original Publication</h3>
+            <h3>Canonical DEV Community Publication</h3>
             <p style={{ margin: "0 0 1rem", color: "var(--sk-muted)" }}>
-              Originally published on DEV Community. Read the full post and join the discussion there:
+              Originally published on DEV Community. Join the discussion, leave a reaction, or bookmark the original post:
             </p>
             <a
               href="https://dev.to/sanukhandev"
@@ -141,7 +145,7 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
               rel="noopener noreferrer"
               class="sk-btn sk-btn-primary sk-btn-sm"
             >
-              <span>Read Full Article on DEV Community</span>
+              <span>View on DEV Community</span>
               <ExternalIcon />
             </a>
           </div>
