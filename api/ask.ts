@@ -165,7 +165,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   // 1. Fast in-memory Hybrid Retrieval (BM25 + Semantic Trigram/Concept RRF)
   const isGreeting = CASUAL_GREETING_RE.test(question);
   const rawHits = isGreeting ? [] : hybridRetrieve(question, 5);
-  const relevantHits = rawHits.filter((h) => h.lexicalScore >= 0.8 || h.semanticScore >= 0.14);
+  const relevantHits = rawHits.filter((h) => h.bm25Score >= 0.8 || h.semanticScore >= 0.14);
   const sources = Array.from(
     new Map(relevantHits.map((h) => [h.chunk.route, { title: h.chunk.title, route: h.chunk.route }])).values()
   ).slice(0, 3);
