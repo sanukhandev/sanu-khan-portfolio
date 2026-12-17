@@ -40,11 +40,17 @@ function upsertLink(rel: string, href: string, hreflang?: string): void {
   let el = document.head.querySelector(selector);
   if (!el) {
     el = document.createElement("link");
-    el.setAttribute(rel, rel);
+    el.setAttribute("rel", rel);
     if (hreflang) el.setAttribute("hreflang", hreflang);
     document.head.appendChild(el);
   }
   el.setAttribute("href", href);
+}
+
+export function robotsForHost(hostname: string, robots: string): string {
+  return hostname === "www.sanukhan.dev" || hostname === "sanukhan.dev"
+    ? robots
+    : "noindex, nofollow";
 }
 
 export function syncDocumentHead(route: ParsedRoute): void {
@@ -56,7 +62,7 @@ export function syncDocumentHead(route: ParsedRoute): void {
   document.title = entry.title;
 
   upsertMeta("name", "description", entry.description);
-  upsertMeta("name", "robots", entry.robots);
+  upsertMeta("name", "robots", robotsForHost(window.location.hostname, entry.robots));
   upsertMeta("property", "og:type", entry.ogType);
   upsertMeta("property", "og:url", entry.canonical);
   upsertMeta("property", "og:title", entry.title);
@@ -66,6 +72,7 @@ export function syncDocumentHead(route: ParsedRoute): void {
   upsertMeta("name", "twitter:description", entry.description);
 
   upsertLink("canonical", entry.canonical);
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
   if (entry.enUrl && entry.arUrl) {
     upsertLink("alternate", entry.enUrl, "en");
     upsertLink("alternate", entry.arUrl, "ar");

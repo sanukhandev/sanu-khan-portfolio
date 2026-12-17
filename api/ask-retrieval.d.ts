@@ -1,4 +1,4 @@
-declare module "./_generated/hybrid-retrieval.js" {
-  import type { RetrievalHit } from "../src/lib/hybrid-retrieval";
-  export function hybridRetrieve(query: string, topK?: number): RetrievalHit[];
+// Ambient declaration for the generated Vite SSR bundle, which is recreated during build.
+declare module "*/_generated/hybrid-retrieval.js" {
+  export const hybridRetrieve: typeof import("../src/lib/hybrid-retrieval").hybridRetrieve;
 }

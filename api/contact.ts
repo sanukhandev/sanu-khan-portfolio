@@ -74,6 +74,10 @@ function isAllowedOrigin(req: VercelRequest): boolean {
 
 function checkRateLimit(ip: string): "ok" | "burst" | "window" {
   const now = Date.now();
+  for (const [key, times] of rateBuckets) {
+    if (times.every((ts) => now - ts >= RATE_WINDOW_MS)) rateBuckets.delete(key);
+  }
+  if (!rateBuckets.has(ip) && rateBuckets.size >= 10_000) return "window";
   const timestamps = (rateBuckets.get(ip) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS);
   const last = timestamps[timestamps.length - 1];
 
@@ -198,17 +202,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  if (isDuplicateSubmission(ip, email, message)) {
-    res.status(429).json({ error: "This message was already submitted recently." });
-    return;
-  }
-
   // 6. Resend delivery
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
   if (!resendApiKey) {
     res.status(501).json({ error: "Email delivery provider is not configured." });
     return;
   }
+
+  if (isDuplicateSubmission(ip, email, message)) {
+    res.status(429).json({ error: "This message was already submitted recently." });
+    return;
+  }
+  const fingerprint = `${ip}|${email.toLowerCase()}|${message.toLowerCase().replace(/\s+/g, " ").slice(0, 200)}`;
+  let delivered = false;
 
   const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || "hello@sanukhan.dev";
   const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio <noreply@sanukhan.dev>";
@@ -243,9 +249,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       return;
     }
 
+    delivered = true;
     res.status(200).json({ ok: true });
   } catch (err) {
     console.error("[api/contact] Resend fetch failed:", err);
     res.status(502).json({ error: "Failed to deliver email. Please email hello@sanukhan.dev directly." });
+  } finally {
+    if (!delivered) recentFingerprints.delete(fingerprint);
   }
 }

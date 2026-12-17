@@ -37,7 +37,7 @@ function buildRouteHtml(baseHtml, entry) {
   const ogLocale = entry.locale === "ar" ? "ar_AE" : "en_US";
   const robotsValue = isPreviewEnv ? "noindex, nofollow" : entry.robots;
   const ldScripts = entry.structuredData
-    .map((item) => `<script type="application/ld+json">${serializeJsonLd(item)}</script>`)
+    .map((item) => `<script type="application/ld+json" data-zaakiy-ld="true">${serializeJsonLd(item)}</script>`)
     .join("\n    ");
 
   const hreflangTags =

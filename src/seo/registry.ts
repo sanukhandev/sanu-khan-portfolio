@@ -220,6 +220,15 @@ export function resolveSeoEntry(route: ParsedRoute): SeoRegistryEntry {
       socialImage,
       pageType: "BlogPosting",
       primaryTopic: post.title,
+      initialContent: {
+        heading: post.title,
+        intro: post.description,
+        sections: [
+          ...(post.keyTakeaways.length ? [{ heading: "Key takeaways", bullets: post.keyTakeaways }] : []),
+          ...post.sections.map((section) => ({ heading: section.heading, text: section.body.join("\n\n") }))
+        ],
+        links: post.relatedLinks
+      },
       searchIntent: "Informational / Technical writing",
       audience: "Software engineers & architects",
       priority: 0.85,

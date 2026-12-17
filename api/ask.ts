@@ -126,6 +126,10 @@ function getClientIp(req: VercelRequest): string {
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  for (const [key, times] of rateBuckets) {
+    if (times.every((ts) => now - ts >= RATE_WINDOW_MS)) rateBuckets.delete(key);
+  }
+  if (!rateBuckets.has(ip) && rateBuckets.size >= 10_000) return true;
   const recent = (rateBuckets.get(ip) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS);
   if (recent.length >= RATE_MAX_REQUESTS) {
     rateBuckets.set(ip, recent);
@@ -161,7 +165,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   // 1. Fast in-memory Hybrid Retrieval (BM25 + Semantic Trigram/Concept RRF)
   const isGreeting = CASUAL_GREETING_RE.test(question);
   const rawHits = isGreeting ? [] : hybridRetrieve(question, 5);
-  const relevantHits = rawHits.filter((h) => h.lexicalScore >= 0.8 || h.semanticScore >= 0.14);
+  const relevantHits = rawHits.filter((h) => h.bm25Score >= 0.8 || h.semanticScore >= 0.14);
   const sources = Array.from(
     new Map(relevantHits.map((h) => [h.chunk.route, { title: h.chunk.title, route: h.chunk.route }])).values()
   ).slice(0, 3);
