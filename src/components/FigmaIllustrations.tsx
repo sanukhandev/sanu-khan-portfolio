@@ -97,7 +97,7 @@ export function CaseStudyDiagram({ getKey }: { getKey: () => CaseStudy["diagramK
         <text x="435" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="13" font-weight="700">Native DOM</text>
         <text x="435" y="72" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10">Targeted updates</text>
 
-        <path d="M260 86v44" stroke="#71717A" stroke-width="1.5" stroke-dasharray="4 4" />
+        <path d="M260 86v24H142v22M260 110H377v22" stroke="#71717A" stroke-width="1.5" stroke-dasharray="4 4" />
 
         <rect x="40" y="132" width="205" height="64" stroke="#71717A" stroke-width="1.5" fill="#18181B" />
         <text x="142" y="159" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Hierarchical Ownership</text>
@@ -108,7 +108,8 @@ export function CaseStudyDiagram({ getKey }: { getKey: () => CaseStudy["diagramK
         <text x="377" y="179" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10">Compact-v3 · Brand CSS</text>
 
         <rect x="40" y="224" width="440" height="46" stroke="#3F3F46" stroke-width="1.4" />
-        <text x="260" y="252" text-anchor="middle" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-size="11">@zaakiyjs/signals · core · dom · compiler · vite-plugin · seo · motion</text>
+        <text x="260" y="242" text-anchor="middle" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-size="11">@zaakiyjs/signals · core · dom · compiler</text>
+        <text x="260" y="264" text-anchor="middle" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-size="10">vite-plugin · seo · motion</text>
       </svg>
     );
   }
@@ -125,7 +126,8 @@ export function CaseStudyDiagram({ getKey }: { getKey: () => CaseStudy["diagramK
 
         <path d="M328 60h24" stroke="#A1A1AA" stroke-width="1.5" />
         <rect x="352" y="34" width="144" height="52" stroke="#FFFFFF" stroke-width="1.6" />
-        <text x="424" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Context &amp; Knowledge</text>
+        <text x="424" y="52" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Context &amp;</text>
+        <text x="424" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Knowledge</text>
 
         <path d="M424 86v34H260v16" stroke="#A1A1AA" stroke-width="1.5" />
 
@@ -133,7 +135,7 @@ export function CaseStudyDiagram({ getKey }: { getKey: () => CaseStudy["diagramK
         <text x="260" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="13" font-weight="700">Intelligence &amp; Diagnosis Layer</text>
         <text x="260" y="179" text-anchor="middle" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-size="10">Correlation · Anomaly · Prediction</text>
 
-        <path d="M260 192v26" stroke="#A1A1AA" stroke-width="1.5" />
+        <path d="M260 192v14H134v14" stroke="#A1A1AA" stroke-width="1.5" />
 
         <rect x="36" y="220" width="196" height="50" stroke="#FFFFFF" stroke-width="1.6" />
         <text x="134" y="249" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Human Approval Gate</text>
@@ -192,7 +194,7 @@ export function CaseStudyDiagram({ getKey }: { getKey: () => CaseStudy["diagramK
         <text x="431" y="58" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Policy Gate</text>
         <text x="431" y="75" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10">Schema + Approval</text>
 
-        <path d="M431 88v46" stroke="#A1A1AA" stroke-width="1.6" />
+        <path d="M431 88v24H127v24M431 112H382v24" stroke="#A1A1AA" stroke-width="1.6" />
 
         <rect x="20" y="136" width="215" height="60" stroke="#71717A" stroke-width="1.5" />
         <text x="127" y="162" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Read-Only Q&amp;A Path</text>
@@ -219,13 +221,13 @@ export function CaseStudyDiagram({ getKey }: { getKey: () => CaseStudy["diagramK
         <text x="388" y="52" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Angular Ops Portal</text>
         <text x="388" y="70" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10">Vendors · Fleet · Admin</text>
 
-        <path d="M132 82v40M388 82v40M132 122h256" stroke="#A1A1AA" stroke-width="1.6" />
+        <path d="M132 82v20H260v20M388 82v20H260" stroke="#A1A1AA" stroke-width="1.6" />
 
         <rect x="85" y="122" width="350" height="56" stroke="#FFFFFF" stroke-width="2" fill="#27272A" />
         <text x="260" y="147" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="13" font-weight="700">WordPress + WooCommerce Modular Core</text>
         <text x="260" y="165" text-anchor="middle" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-size="10">Centralised Checkout · REST APIs · MySQL/MariaDB</text>
 
-        <path d="M110 178v36M260 178v36M410 178v36" stroke="#71717A" stroke-width="1.5" />
+        <path d="M260 178v18H96v18M260 196v18M260 196H424v18" stroke="#71717A" stroke-width="1.5" />
 
         <rect x="24" y="214" width="144" height="54" stroke="#71717A" stroke-width="1.5" />
         <text x="96" y="245" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="11" font-weight="700">Retail Pickup</text>
@@ -283,6 +285,7 @@ export function CaseStudyDiagram({ getKey }: { getKey: () => CaseStudy["diagramK
 
         <path d="M236 70h48" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="4 3" />
 
+        <path d="M390 106v16H260v16" stroke="#D4D4D8" stroke-width="1.6" />
         <rect x="80" y="138" width="360" height="54" stroke="#FFFFFF" stroke-width="1.6" />
         <text x="260" y="162" text-anchor="middle" fill="#FFFFFF" font-family="Sora, sans-serif" font-size="12" font-weight="700">Explicit Confirmation + Duplicate Guard</text>
         <text x="260" y="180" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10">Verify external CRM state before any retry</text>

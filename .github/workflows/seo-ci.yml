@@ -2,7 +2,7 @@ name: Portfolio CI & SEO Quality Gates
 
 on:
   push:
-    branches: ["2026/12/dev", "main"]
+    branches: ["2026/12/dev", "2026/12/hotfix-portfolio-hardening", "main"]
   pull_request:
     branches: ["main"]
 

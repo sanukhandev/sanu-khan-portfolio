@@ -126,6 +126,10 @@ function getClientIp(req: VercelRequest): string {
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  for (const [key, times] of rateBuckets) {
+    if (times.every((ts) => now - ts >= RATE_WINDOW_MS)) rateBuckets.delete(key);
+  }
+  if (!rateBuckets.has(ip) && rateBuckets.size >= 10_000) return true;
   const recent = (rateBuckets.get(ip) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS);
   if (recent.length >= RATE_MAX_REQUESTS) {
     rateBuckets.set(ip, recent);

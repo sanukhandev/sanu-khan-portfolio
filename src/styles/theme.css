@@ -729,12 +729,14 @@ html[lang="ar"] .sk-section-dark .sk-outlined {
   border-radius: var(--sk-radius-lg);
   background: #09090b;
   padding: clamp(1.25rem, 3vw, 2rem);
-  overflow: hidden;
+  overflow-x: auto;
   min-width: 0;
 }
 
 .sk-case-visual svg {
+  display: block;
   width: 100%;
+  min-width: 520px;
   height: auto;
 }
 
@@ -1029,7 +1031,8 @@ html[lang="ar"] .sk-section-dark .sk-outlined {
 /* Architecture Flow Strip */
 .sk-flow {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   align-items: stretch;
   gap: 0.65rem;
   margin-block-start: 1.25rem;
@@ -2164,4 +2167,14 @@ html[dir="rtl"] .sk-ask-form {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Hotfix: keep sequential architecture flows readable on narrow screens. */
+[dir="rtl"] .sk-flow-arrow { transform: scaleX(-1); }
+@media (max-width: 768px) {
+  .sk-flow { flex-direction: column; overflow-x: visible; }
+  .sk-flow-step { flex-direction: column; align-items: stretch; min-width: 0; }
+  .sk-flow-box { min-width: 0; overflow-wrap: anywhere; }
+  .sk-flow-arrow { align-self: center; transform: rotate(90deg); }
+  [dir="rtl"] .sk-flow-arrow { transform: rotate(90deg); }
 }
