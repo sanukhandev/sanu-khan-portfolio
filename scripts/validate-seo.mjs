@@ -108,7 +108,7 @@ for (const route of MANDATORY_PRESERVED_URLS) {
   if (!html.includes("<h1>")) failures.push(`Missing server-rendered <h1> in initial HTML for ${route}`);
 
   // Validate every JSON-LD script parses cleanly
-  const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const ldBlocks = [...html.matchAll(/<script\b(?=[^>]*\s+type\s*=\s*(?:"application\/ld\+json"|'application\/ld\+json'))[^>]*>([\s\S]*?)<\/script\s*>/gi)];
   if (ldBlocks.length === 0) {
     failures.push(`No JSON-LD structured data on ${route}`);
   }
