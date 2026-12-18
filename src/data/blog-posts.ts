@@ -27,38 +27,47 @@ function extractDevSlug(url: string): string {
  */
 const ENHANCED_ARTICLES: Record<string, Partial<BlogArticleRecord>> = {
   "unmasking-javascript-proxies-the-secret-agents-of-your-objects-4eac": {
-    seoTitle: "JavaScript Proxy Explained: Traps, Reactivity & Production Use Cases | Sanu Khan",
+    title: "JavaScript Proxy: Practical Examples for Validation and Logging",
+    seoTitle: "JavaScript Proxy: Practical Examples for Validation and Logging | Sanu Khan",
     description:
-      "A practical engineering guide to JavaScript Proxy: how get/set/has traps work, when to use Reflect, Proxy-based reactivity vs signals, and real production pitfalls.",
+      "Learn JavaScript Proxy with a runnable get/set example. Validate writes, log property reads, and see why Reflect preserves normal getter behavior.",
     updatedAt: "2026-12-16",
     keyTakeaways: [
       "A JavaScript Proxy wraps a target object and intercepts fundamental operations (property reads, writes, `in` checks, function calls) via handler traps.",
-      "Always pair Proxy traps with `Reflect` (`Reflect.get`, `Reflect.set`) to preserve `this` receiver semantics and prototype inheritance.",
+      "Use `Reflect` when forwarding Proxy traps (`Reflect.get`, `Reflect.set`) to preserve `this` receiver semantics and prototype inheritance.",
       "Proxy-based reactivity (e.g., Vue 3) tracks deep property reads at runtime, whereas compiler-first signals (like ZaakiyJS) track explicit `.value` reads with lower indirection."
     ],
     sections: [
       {
         heading: "What is a JavaScript Proxy?",
         body: [
-          "Introduced in ES6, `new Proxy(target, handler)` creates a transparent wrapper around any JavaScript object or function. Whenever code reads a property, assigns a value, deletes a key, or checks membership with `in`, JavaScript invokes the matching trap on your `handler` object before (or instead of) touching `target`.",
+          "A JavaScript Proxy intercepts operations on an object or function. Try the example below in Node.js or your browser console: the get trap logs reads, the set trap rejects an invalid timeout, and Reflect forwards ordinary reads and writes.",
           "Unlike `Object.defineProperty`, which must be attached to each known key ahead of time, a Proxy intercepts dynamically added properties, array index writes, and `delete` operations automatically."
         ],
         code: `const config = { timeoutMs: 3000, retries: 2 };
 
 const validatedConfig = new Proxy(config, {
   get(target, prop, receiver) {
-    if (!(prop in target)) {
-      throw new ReferenceError(\`Unknown config key: \${String(prop)}\`);
-    }
+    console.log("Read:", String(prop));
     return Reflect.get(target, prop, receiver);
   },
   set(target, prop, value, receiver) {
-    if (prop === "timeoutMs" && (typeof value !== "number" || value <= 0)) {
+    if (prop === "timeoutMs" && (!Number.isFinite(value) || value <= 0)) {
       throw new TypeError("timeoutMs must be a positive number");
     }
     return Reflect.set(target, prop, value, receiver);
   }
-});`
+});
+
+validatedConfig.timeoutMs = 5000;
+console.log(validatedConfig.timeoutMs); // Read: timeoutMs, then 5000
+try {
+  validatedConfig.timeoutMs = -1;
+} catch (error) {
+  console.log(error.message); // timeoutMs must be a positive number
+}
+console.log(config.timeoutMs); // 5000: the invalid write never reached the target
+`
       },
       {
         heading: "Why Reflect matters inside Proxy traps",
@@ -296,7 +305,7 @@ export const ALL_BLOG_ARTICLES: BlogArticleRecord[] = [
     const enhancement = ENHANCED_ARTICLES[slug];
     return {
       slug,
-      title: item.title,
+      title: enhancement?.title ?? item.title,
       seoTitle: enhancement?.seoTitle ?? `${item.title} | Sanu Khan`,
       description: enhancement?.description ?? item.description,
       publishedAt: item.publishedAt.slice(0, 10) || "2026-10-22",

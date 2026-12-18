@@ -134,9 +134,10 @@ for (const route of MANDATORY_PRESERVED_URLS) {
 
 // Confirm the priority pages expose their own evidence and links before JavaScript runs.
 const priorityPages = [
-  ["/api-integration-services", ["Contract-first, event-driven integration", "/projects/enterprise-retail-integration"]],
-  ["/services/spfx-development", ["Microsoft 365 engineering", "/work/digital-workplace-microsoft-365"]],
-  ["/projects/automotive-omnichannel-platform", ["Customer and showroom problem", "MongoDB", "/industries/automotive"]]
+  ["/api-integration-services", ["Contract-first, event-driven integration", "/projects/enterprise-retail-integration", "/projects/automotive-omnichannel-platform", "Discuss an engagement"]],
+  ["/services/spfx-development", ["Microsoft 365 engineering", "/work/digital-workplace-microsoft-365", "Example: Zoho Recruit to SharePoint", "without tying intranet page loads to Zoho availability"]],
+  ["/projects/automotive-omnichannel-platform", ["Customer and showroom problem", "MongoDB", "/industries/automotive", "Integration trade-off", "<ol>"]],
+  ["/blog/unmasking-javascript-proxies-the-secret-agents-of-your-objects-4eac", ["JavaScript Proxy: Practical Examples for Validation and Logging", "<pre><code>", "Reflect.get", "Reflect.set"]]
 ];
 for (const [route, signals] of priorityPages) {
   const html = await readFile(routeToHtmlPath(route), "utf8");
@@ -144,6 +145,20 @@ for (const [route, signals] of priorityPages) {
   for (const signal of signals) {
     if (!main.includes(signal)) failures.push(`Missing priority HTML for ${route}: ${signal}`);
   }
+}
+
+// The hosting configuration must not rewrite unknown URLs to a successful homepage.
+const vercel = JSON.parse(await readFile(path.join(rootDir, "vercel.json"), "utf8"));
+const oldReact = vercel.redirects.find(({ source }) => source === "/services/react-developer-dubai");
+if (oldReact?.statusCode !== 301 || oldReact.destination !== `${SITE_URL}/react-developer-dubai`) {
+  failures.push("Missing permanent redirect from legacy React service URL to its canonical page");
+}
+if ((vercel.rewrites ?? []).some(({ destination }) => destination === "/index.html")) {
+  failures.push("Catch-all homepage rewrite can mask missing URLs");
+}
+const notFound = await readFile(path.join(distDir, "404.html"), "utf8");
+if (!notFound.includes('<meta name="robots" content="noindex">') || !notFound.includes("<h1>Page not found</h1>")) {
+  failures.push("Missing a distinct static 404 page with noindex");
 }
 
 if (failures.length > 0) {

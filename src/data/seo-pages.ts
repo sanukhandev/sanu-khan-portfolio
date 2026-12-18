@@ -398,6 +398,7 @@ export const AUTHORITY_PAGES: AuthorityPageData[] = [
       "Observability, runbooks & team handover"
     ],
     evidenceLinks: [
+      { label: "Automotive Inventory Integration Case Study", href: "/projects/automotive-omnichannel-platform" },
       { label: "Enterprise Retail Integration Case Study", href: "/projects/enterprise-retail-integration" },
       { label: "Digital Workplace & M365 Case Study", href: "/work/digital-workplace-microsoft-365" },
       { label: "Agentic Service Assistant (CRM Idempotency)", href: "/work/agentic-business-service-assistant" }
@@ -1276,9 +1277,11 @@ export const AUTHORITY_PAGES: AuthorityPageData[] = [
       "Background delta sync into SharePoint lists via Power Automate so employee views stay fast and credentials stay server-side.",
       "Native Microsoft 365 permission enforcement via Microsoft Graph."
     ],
-    architectureHeading: "Verified M365 experience",
+    architectureHeading: "Example: Zoho Recruit to SharePoint",
     architecturePoints: [
-      "Enterprise SPFx intranet portal, Zoho Recruit delta synchronisation, automated job notifications, and approval workflows."
+      "Problem: employees needed to see published job openings inside the company intranet, without making a Zoho API call on every visit.",
+      "Implementation: Power Automate syncs published openings into a SharePoint list by Zoho record ID. An SPFx web part renders the listings and their formatted descriptions from that list.",
+      "Outcome: employees can browse openings in SharePoint. Background sync handles updates without tying intranet page loads to Zoho availability."
     ],
     deliverablesHeading: "Deliverables",
     deliverables: [

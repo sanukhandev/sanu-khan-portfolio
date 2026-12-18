@@ -172,10 +172,10 @@ export const LEGACY_EXTRA_CASE_STUDIES: CaseStudy[] = [
       ar: "تتصل واجهة Angular بواجهات Node.js/Express فوق MongoDB لتوحيد بيانات المركبات وحالة التوفر واستفسارات العملاء."
     },
     architectureFlow: [
-      { label: { en: "Showroom & Stock", ar: "المعارض والمخزون" } },
-      { label: { en: "Node.js / Express API", ar: "واجهات Node.js" } },
-      { label: { en: "MongoDB Catalogue", ar: "قاعدة MongoDB" } },
-      { label: { en: "Angular Omnichannel", ar: "واجهة Angular" } }
+      { label: { en: "Showroom inventory", ar: "مخزون المعارض" }, detail: { en: "Vehicle attributes and availability from multiple locations.", ar: "مواصفات المركبات وتوفرها من عدة مواقع." } },
+      { label: { en: "Node.js / Express API", ar: "واجهات Node.js" }, detail: { en: "Validate and normalise shared fields.", ar: "التحقق من الحقول المشتركة وتوحيدها." } },
+      { label: { en: "MongoDB catalogue", ar: "كتالوج MongoDB" }, detail: { en: "Store common search fields and flexible trim details.", ar: "تخزين حقول البحث المشتركة والتفاصيل المتغيرة للفئات." } },
+      { label: { en: "Angular customer experience", ar: "تجربة العملاء عبر Angular" }, detail: { en: "Browse vehicles and capture enquiries through the API.", ar: "تصفح المركبات وتسجيل الاستفسارات عبر الواجهة البرمجية." } }
     ],
     technicalApproach: {
       en: [
@@ -197,10 +197,10 @@ export const LEGACY_EXTRA_CASE_STUDIES: CaseStudy[] = [
     },
     challengesAndTradeoffs: {
       en: [
-        "Normalising inconsistent vehicle attribute naming from multiple showroom sources required strict validation and lookup standards."
+        "The trade-off was flexible vehicle specifications versus consistent search across showrooms. We enforced validation and lookup rules for shared fields used in filters, while MongoDB documents retained trim-specific details. That kept unusual vehicles representable without making the catalogue filters depend on each showroom’s naming."
       ],
       ar: [
-        "توحيد مسميات ومواصفات المركبات الواردة من عدة معارض تطلب قواعد تحقق ومعايير موحدة."
+        "كان التحدي هو الحفاظ على مرونة مواصفات المركبات مع اتساق البحث عبر المعارض. طبقنا قواعد تحقق وقوائم مرجعية للحقول المشتركة المستخدمة في التصفية، بينما احتفظت مستندات MongoDB بتفاصيل كل فئة."
       ]
     },
     techStack: ["MongoDB", "Express", "Angular", "Node.js", "TypeScript", "REST API"],

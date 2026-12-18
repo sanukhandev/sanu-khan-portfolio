@@ -22,8 +22,8 @@ function escapeAttr(value) {
 function renderInitialContent(entry) {
   const content = entry.initialContent;
   if (!content) return `<h1>${escapeAttr(entry.title)}</h1><p>${escapeAttr(entry.description)}</p>`;
-  const sections = content.sections.map(({ heading, text, bullets }) =>
-    `<section><h2>${escapeAttr(heading)}</h2>${text ? `<p>${escapeAttr(text)}</p>` : ""}${bullets?.length ? `<ul>${bullets.map((item) => `<li>${escapeAttr(item)}</li>`).join("")}</ul>` : ""}</section>`
+  const sections = content.sections.map(({ heading, text, bullets, code, steps }) =>
+    `<section><h2>${escapeAttr(heading)}</h2>${text ? `<p>${escapeAttr(text)}</p>` : ""}${bullets?.length ? `<ul>${bullets.map((item) => `<li>${escapeAttr(item)}</li>`).join("")}</ul>` : ""}${steps?.length ? `<ol>${steps.map((item) => `<li>${escapeAttr(item)}</li>`).join("")}</ol>` : ""}${code ? `<pre><code>${escapeAttr(code)}</code></pre>` : ""}</section>`
   ).join("");
   const links = content.links.filter(({ href }) => /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(href));
   const evidence = links.length
