@@ -31,7 +31,7 @@ export interface SeoRegistryEntry {
   initialContent?: {
     heading: string;
     intro: string;
-    sections: { heading: string; text?: string; bullets?: readonly string[] }[];
+    sections: { heading: string; text?: string; bullets?: readonly string[]; code?: string; steps?: readonly string[] }[];
     links: readonly { label: string; href: string }[];
   };
 }
@@ -173,7 +173,8 @@ export function resolveSeoEntry(route: ParsedRoute): SeoRegistryEntry {
           intro: cs.overview.en,
           sections: [
             { heading: "Customer and showroom problem", text: cs.businessProblem.en },
-            { heading: "Platform architecture", text: cs.architectureSummary.en },
+            { heading: "Platform architecture", text: cs.architectureSummary.en, steps: cs.architectureFlow.map((step) => [step.label.en, step.detail?.en].filter(Boolean).join(": ")) },
+            { heading: "Integration trade-off", bullets: cs.challengesAndTradeoffs.en },
             { heading: "Outcomes", bullets: cs.outcomes.en }
           ],
           links: [{ label: "More automotive engineering work", href: "/industries/automotive" }]
@@ -225,7 +226,7 @@ export function resolveSeoEntry(route: ParsedRoute): SeoRegistryEntry {
         intro: post.description,
         sections: [
           ...(post.keyTakeaways.length ? [{ heading: "Key takeaways", bullets: post.keyTakeaways }] : []),
-          ...post.sections.map((section) => ({ heading: section.heading, text: section.body.join("\n\n") }))
+          ...post.sections.map((section) => ({ heading: section.heading, text: section.body.join("\n\n"), code: section.code }))
         ],
         links: post.relatedLinks
       },
@@ -358,7 +359,7 @@ export function resolveSeoEntry(route: ParsedRoute): SeoRegistryEntry {
             { heading: page.architectureHeading, bullets: page.architecturePoints },
             { heading: page.deliverablesHeading, bullets: page.deliverables }
           ],
-          links: page.evidenceLinks
+          links: [...page.evidenceLinks, { label: "Discuss an engagement", href: "/contact" }]
         }
       } : {}),
       primaryTopic: page.primaryTopic,

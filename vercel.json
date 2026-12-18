@@ -5,10 +5,11 @@
     "deploymentEnabled": {
       "main": true,
       "2026/12/dev": true,
-      "2026/12/hotfix-portfolio-hardening": true
+      "2026/12/hotfix-portfolio-hardening": true,
+      "2026/12/hotfix-organic-seo": true
     }
   },
-  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in \"\"|main|2026/12/dev|2026/12/hotfix-portfolio-hardening) exit 1 ;; *) exit 0 ;; esac",
+  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in \"\"|main|2026/12/dev|2026/12/hotfix-portfolio-hardening|2026/12/hotfix-organic-seo) exit 1 ;; *) exit 0 ;; esac",
   "headers": [
     {
       "source": "/assets/(.*\\.js)",
@@ -81,6 +82,11 @@
   ],
   "redirects": [
     {
+      "source": "/services/react-developer-dubai",
+      "destination": "https://www.sanukhan.dev/react-developer-dubai",
+      "statusCode": 301
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
@@ -96,10 +102,6 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
-    },
-    {
-      "source": "/((?!api/|assets/|favicon|robots\\.txt|sitemap\\.xml|rss\\.xml|llms\\.txt|Sanu-Khan-Resume\\.pdf).*)",
-      "destination": "/index.html"
     }
   ]
 }
