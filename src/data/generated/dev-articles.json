@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T11:33:13.947Z",
+  "syncedAt": "2026-12-18T04:06:50.338Z",
   "source": "https://dev.to/sanukhandev",
   "articles": [
     {
@@ -10,7 +10,12 @@
       "coverImage": null,
       "publishedAt": "2026-12-16T11:20:48Z",
       "readingTimeMinutes": 7,
-      "tags": []
+      "tags": [
+        "frontend",
+        "javascript",
+        "showdev",
+        "typescript"
+      ]
     },
     {
       "id": 4936397,
