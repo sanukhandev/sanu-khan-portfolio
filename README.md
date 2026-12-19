@@ -68,7 +68,7 @@ The current shell is not persistent across route changes. All page components ar
 | Hosting | Vercel static output and serverless functions |
 | Package manager | pnpm |
 
-ZaakiyJS dependencies are pinned to local `.zaakiy-packages/*.tgz` archives through `file:` dependencies and pnpm overrides. Preserve these archives and the lockfile when installing. Do not replace them with registry versions without validating compatibility.
+ZaakiyJS dependencies are pinned to local `.zaakiy-packages/*.tgz` archives through `file:` dependencies and pnpm overrides. Preserve these archives and the lockfile when installing. Do not replace them with registry versions without validating compatibility. The archives in this repository are built from [ZaakiyJS `ab221cd31600`](https://github.com/sanukhandev/zaakiyjs/commit/ab221cd316008e885c2f37847a056c4a7d5a7856); see [their provenance and checksums](.zaakiy-packages/provenance.json). Their workspace version is `0.1.0-beta.0`, but these are local builds, not a new npm release.
 
 ## Getting started
 
