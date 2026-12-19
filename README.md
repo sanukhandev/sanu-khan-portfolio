@@ -46,10 +46,10 @@ flowchart TD
 1. The browser receives route-specific HTML and metadata.
 2. `src/main.tsx` clears the `#app` fallback and mounts `App` using `@zaakiyjs/dom`.
 3. `src/App.tsx` stores the parsed route in a signal and uses an effect to synchronize metadata and mount the route view.
-4. Navigation uses the History API; `popstate` handles browser back and forward navigation.
+4. Navigation uses the History API; `popstate` handles browser back and forward navigation. The home view is eager and other route views load on demand. While a route chunk downloads, the existing shell stays usable; superseded loads cannot replace the newer view.
 5. Route changes dispose the previous mount and scroll-progress handler, recreate the shell and attach transitions and the AI widget.
 
-The current shell is not persistent across route changes. All page components are statically imported. These are deliberate areas for future optimization, not claims of existing lazy loading.
+The shell is recreated when a new route commits. Build-time projections supply route slugs and homepage cards without pulling in rich datasets. Non-home metadata loads by route family, while the full registry still generates prerendered HTML and sitemaps. The development and build scripts regenerate these projections automatically; restart the dev server after editing source route or metadata data.
 
 ## Technology stack
 
@@ -68,7 +68,7 @@ The current shell is not persistent across route changes. All page components ar
 | Hosting | Vercel static output and serverless functions |
 | Package manager | pnpm |
 
-ZaakiyJS dependencies are pinned to local `.zaakiy-packages/*.tgz` archives through `file:` dependencies and pnpm overrides. Preserve these archives and the lockfile when installing. Do not replace them with registry versions without validating compatibility.
+ZaakiyJS dependencies are pinned to local `.zaakiy-packages/*.tgz` archives through `file:` dependencies and pnpm overrides. Preserve these archives and the lockfile when installing. Do not replace them with registry versions without validating compatibility. The archives in this repository are built from [ZaakiyJS `ab221cd31600`](https://github.com/sanukhandev/zaakiyjs/commit/ab221cd316008e885c2f37847a056c4a7d5a7856); see [their provenance and checksums](.zaakiy-packages/provenance.json). Their workspace version is `0.1.0-beta.0`, but these are local builds, not a new npm release.
 
 ## Getting started
 
@@ -296,6 +296,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm validate:seo
+pnpm validate:bundle
 ```
 
 Run lint when configured. Do not report a lint pass when the script is absent. Inspect generated files and `git status` after building. Record exact command results, failures and unverified checks in the PR. Never weaken tests to obtain a passing result.

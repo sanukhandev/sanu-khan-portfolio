@@ -1,6 +1,6 @@
 import { serializeJsonLd, type StructuredData } from "@zaakiyjs/seo";
 import type { ParsedRoute } from "../data/types";
-import { resolveSeoEntry } from "./registry";
+import { loadRouteMetadata, type BrowserMetadata } from "./browser-metadata";
 
 export interface RouteSeoData {
   title: string;
@@ -12,8 +12,8 @@ export interface RouteSeoData {
   jsonLd: StructuredData[];
 }
 
-export function getRouteSeoData(route: ParsedRoute): RouteSeoData {
-  const entry = resolveSeoEntry(route);
+export async function getRouteSeoData(route: ParsedRoute): Promise<RouteSeoData> {
+  const entry = await loadRouteMetadata(route);
   return {
     title: entry.title,
     description: entry.description,
@@ -53,9 +53,8 @@ export function robotsForHost(hostname: string, robots: string): string {
     : "noindex, nofollow";
 }
 
-export function syncDocumentHead(route: ParsedRoute): void {
+export function syncDocumentHead(route: ParsedRoute, entry: BrowserMetadata): void {
   if (typeof document === "undefined") return;
-  const entry = resolveSeoEntry(route);
 
   document.documentElement.lang = route.locale;
   document.documentElement.dir = route.locale === "ar" ? "rtl" : "ltr";

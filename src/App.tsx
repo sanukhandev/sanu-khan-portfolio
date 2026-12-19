@@ -4,21 +4,13 @@ import { effect, signal } from "@zaakiyjs/signals";
 import { AskSanuWidget } from "./components/AskSanuWidget";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
-import { getAuthorityPageBySlug } from "./data/seo-pages";
 import type { ToolSlug } from "./data/tools";
 import type { ParsedRoute } from "./data/types";
-import { AboutPage } from "./pages/AboutPage";
-import { AuthorityPage, HubIndexPage } from "./pages/AuthorityPage";
-import { BlogArticlePage } from "./pages/BlogArticlePage";
-import { BlogPage } from "./pages/BlogPage";
-import { CaseStudyPage } from "./pages/CaseStudyPage";
-import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
-import { ToolsIndexPage, ToolWorkbenchPage } from "./pages/ToolsPage";
-import { WorkPage } from "./pages/WorkPage";
 import { animateLocaleSwitch, animateRouteEnter, registerScrollProgressBar } from "./motion/transitions";
 import { parseRoute, saveLocalePreference } from "./router/routes";
 import { syncDocumentHead } from "./seo/head";
+import { loadRouteMetadata } from "./seo/browser-metadata";
 
 function getInitialRoute(): ParsedRoute {
   if (typeof window === "undefined") {
@@ -27,12 +19,17 @@ function getInitialRoute(): ParsedRoute {
   return parseRoute(window.location.pathname);
 }
 
-function mountRouteView(
+async function mountRouteView(
   outlet: HTMLElement,
   current: ParsedRoute,
-  navigate: (path: string) => void
-): { dispose: () => void } {
+  navigate: (path: string) => void,
+  cancellation: AbortSignal,
+  replaceView: () => Promise<boolean>
+): Promise<{ dispose: () => void } | null> {
   if (current.kind === "about") {
+    const { AboutPage } = await import("./pages/AboutPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -48,6 +45,9 @@ function mountRouteView(
   }
 
   if (current.kind === "work" || current.kind === "projects") {
+    const { WorkPage } = await import("./pages/WorkPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -63,6 +63,9 @@ function mountRouteView(
   }
 
   if (current.kind === "case-study" || current.kind === "project-detail") {
+    const { CaseStudyPage } = await import("./pages/CaseStudyPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -82,6 +85,9 @@ function mountRouteView(
   }
 
   if (current.kind === "writing" || current.kind === "blog") {
+    const { BlogPage } = await import("./pages/BlogPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -97,6 +103,9 @@ function mountRouteView(
   }
 
   if (current.kind === "blog-article") {
+    const { BlogArticlePage } = await import("./pages/BlogArticlePage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -112,6 +121,9 @@ function mountRouteView(
   }
 
   if (current.kind === "tools") {
+    const { ToolsIndexPage } = await import("./pages/ToolsPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -127,6 +139,9 @@ function mountRouteView(
   }
 
   if (current.kind === "tool-detail") {
+    const { ToolWorkbenchPage } = await import("./pages/ToolsPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -145,6 +160,9 @@ function mountRouteView(
   }
 
   if (current.kind === "hub" && current.hubKind) {
+    const { HubIndexPage } = await import("./pages/AuthorityPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     const hubKind = current.hubKind;
     return mount(
       () => (
@@ -161,8 +179,13 @@ function mountRouteView(
   }
 
   if (current.kind === "authority" && current.slug) {
+    const [{ AuthorityPage }, { getAuthorityPageBySlug }] = await Promise.all([
+      import("./pages/AuthorityPage"), import("./data/seo-pages")
+    ]);
     const pageData = getAuthorityPageBySlug(current.slug);
     if (pageData) {
+      if (cancellation.aborted) return null;
+      if (!(await replaceView())) return null;
       return mount(
         () => (
           <div class="sk-shell">
@@ -179,6 +202,9 @@ function mountRouteView(
   }
 
   if (current.kind === "contact") {
+    const { ContactPage } = await import("./pages/ContactPage");
+    if (cancellation.aborted) return null;
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -193,6 +219,8 @@ function mountRouteView(
     );
   }
 
+  if (cancellation.aborted) return null;
+  if (!(await replaceView())) return null;
   return mount(
     () => (
       <div class="sk-shell">
@@ -234,59 +262,104 @@ export function App() {
     let stopScrollBar: (() => void) | null = null;
     let prevLocale = route.value.locale;
     let isFirstMount = true;
+    let pendingRoute: AbortController | null = null;
+    let loading: HTMLParagraphElement | null = null;
 
     const stopEffect = effect(() => {
       const current = route.value;
+      pendingRoute?.abort();
+      const request = new AbortController();
+      pendingRoute = request;
       const localeChanged = !isFirstMount && current.locale !== prevLocale;
-      prevLocale = current.locale;
-      syncDocumentHead(current);
 
       const outlet = document.getElementById("sk-app-shell");
       if (!outlet) return;
 
-      if (stopScrollBar) {
-        stopScrollBar();
+      // Keep the existing shell and navigation usable while the new module downloads.
+      // Only the latest request can replace the view.
+      loading?.remove();
+      loading = null;
+      const clearView = () => {
+        stopScrollBar?.();
         stopScrollBar = null;
-      }
-      if (mountedHandle) {
-        mountedHandle.dispose();
+        mountedHandle?.dispose();
         mountedHandle = null;
-      }
-      outlet.textContent = "";
-
-      mountedHandle = mountRouteView(outlet, current, navigate);
-
-      // Mount floating Ask Sanu widget inside shell
-      const chatHost = document.createElement("div");
-      outlet.appendChild(chatHost);
-      const chatHandle = mount(
-        () => <AskSanuWidget locale={current.locale} onNavigate={navigate} />,
-        chatHost
+        loading = null;
+        outlet.textContent = "";
+      };
+      // Begin loading head metadata and view together; settle errors even when superseded.
+      const pendingMetadata = loadRouteMetadata(current).then(
+        (entry) => ({ ok: true as const, entry }),
+        (error: unknown) => ({ ok: false as const, error })
       );
-      const prevDispose = mountedHandle.dispose;
-      mountedHandle = {
-        dispose: () => {
-          chatHandle.dispose();
-          prevDispose();
-        }
+      const replaceView = async () => {
+        const metadata = await pendingMetadata;
+        if (request.signal.aborted) return false;
+        if (!metadata.ok) throw metadata.error;
+        clearView();
+        syncDocumentHead(current, metadata.entry);
+        return true;
       };
 
-      // Attach scroll progress bar & subtle route / locale transitions
-      const progressBar = document.getElementById("sk-scroll-progress");
-      if (progressBar) {
-        stopScrollBar = registerScrollProgressBar(progressBar);
+      if (current.kind !== "home") {
+        loading = document.createElement("p");
+        loading.setAttribute("role", "status");
+        loading.textContent = current.locale === "ar" ? "جارٍ تحميل الصفحة..." : "Loading page...";
+        outlet.appendChild(loading);
       }
-      if (localeChanged) {
-        const shell = outlet.querySelector(".sk-shell");
-        if (shell) animateLocaleSwitch(shell, current.locale);
-      } else if (!isFirstMount) {
-        const mainEl = document.getElementById("main-content");
-        if (mainEl) animateRouteEnter(mainEl);
-      }
-      isFirstMount = false;
+      void mountRouteView(outlet, current, navigate, request.signal, replaceView).then((handle) => {
+        if (request.signal.aborted) {
+          handle?.dispose();
+          return;
+        }
+        if (!handle) return;
+        prevLocale = current.locale;
+        mountedHandle = handle;
+
+        // Mount floating Ask Sanu widget inside shell
+        const chatHost = document.createElement("div");
+        outlet.appendChild(chatHost);
+        const chatHandle = mount(
+          () => <AskSanuWidget locale={current.locale} onNavigate={navigate} />,
+          chatHost
+        );
+        const prevDispose = mountedHandle.dispose;
+        mountedHandle = {
+          dispose: () => {
+            chatHandle.dispose();
+            prevDispose();
+          }
+        };
+
+        // Attach scroll progress bar & subtle route / locale transitions
+        const progressBar = document.getElementById("sk-scroll-progress");
+        if (progressBar) {
+          stopScrollBar = registerScrollProgressBar(progressBar);
+        }
+        if (localeChanged) {
+          const shell = outlet.querySelector(".sk-shell");
+          if (shell) animateLocaleSwitch(shell, current.locale);
+        } else if (!isFirstMount) {
+          const mainEl = document.getElementById("main-content");
+          if (mainEl) animateRouteEnter(mainEl);
+        }
+        isFirstMount = false;
+      }).catch((error: unknown) => {
+        if (request.signal.aborted) return;
+        clearView();
+        const message = document.createElement("p");
+        message.setAttribute("role", "alert");
+        message.textContent = current.locale === "ar" ? "تعذّر تحميل الصفحة." : "The page could not load.";
+        const retry = document.createElement("a");
+        retry.href = current.pathname;
+        retry.textContent = current.locale === "ar" ? "إعادة المحاولة" : "Try again";
+        outlet.append(message, retry);
+        console.error("Unable to mount portfolio route", error);
+      });
     });
 
     return () => {
+      pendingRoute?.abort();
       window.removeEventListener("popstate", handlePopState);
       stopEffect.dispose();
       if (stopScrollBar) stopScrollBar();

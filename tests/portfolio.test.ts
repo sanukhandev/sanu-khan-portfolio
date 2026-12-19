@@ -15,8 +15,9 @@ import {
   parseCurlToJson
 } from "../src/data/tools";
 import { buildPath, parseRoute, switchLocalePath } from "../src/router/routes";
+import { loadRouteMetadata } from "../src/seo/browser-metadata";
 import { getRouteSeoData } from "../src/seo/head";
-import { getMasterSeoInventory, PERSON_ENTITY_ID } from "../src/seo/registry";
+import { getMasterSeoInventory, PERSON_ENTITY_ID, resolveSeoEntry } from "../src/seo/registry";
 import { buildGroundedFallbackReply, hybridRetrieve } from "../src/lib/hybrid-retrieval";
 import { extractMarkdownBlocks, normalizeDevApiItem } from "../src/services/devto";
 import { parseInlineTokens, parseMarkdown, tokenizeCodeLine } from "../src/utils/markdown";
@@ -122,13 +123,13 @@ describe("Client-side developer tools", () => {
 });
 
 describe("Master SEO registry, entity graph & @zaakiyjs/seo sitemap", () => {
-  it("produces unique canonicals and coherent #person entity graph", () => {
+  it("produces unique canonicals and coherent #person entity graph", async () => {
     const inventory = getMasterSeoInventory();
     const canonicals = new Set(inventory.map((e) => e.canonical));
     expect(inventory.length).toBeGreaterThanOrEqual(80);
     expect(canonicals.size).toBe(inventory.length);
 
-    const homeSeo = getRouteSeoData(parseRoute("/"));
+    const homeSeo = await getRouteSeoData(parseRoute("/"));
     expect(homeSeo.jsonLd.some((b) => b["@id"] === PERSON_ENTITY_ID)).toBe(true);
   });
 
@@ -203,5 +204,17 @@ describe("Ask Sanu hybrid retrieval engine", () => {
 
     const fallback = buildGroundedFallbackReply("ZaakiyJS", zaakiyHits, "en");
     expect(fallback.length).toBeGreaterThan(20);
+  });
+});
+
+describe("Generated browser metadata", () => {
+  it("preserves client metadata and route identity for the full prerender inventory and legacy aliases", async () => {
+    const inventory = getMasterSeoInventory().map(({ route }) => route);
+    for (const path of new Set([...inventory, "/projects/zaakiyverse", "/projects/enterprise-retail-integration"])) {
+      const route = parseRoute(path);
+      expect(route.pathname).toBe(path);
+      const { title, description, canonical, robots, ogType, enUrl, arUrl, structuredData } = resolveSeoEntry(route);
+      expect(await loadRouteMetadata(route)).toEqual({ title, description, canonical, robots, ogType, enUrl, arUrl, structuredData });
+    }
   });
 });
