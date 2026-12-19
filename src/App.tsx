@@ -162,7 +162,7 @@ async function mountRouteView(
   if (current.kind === "hub" && current.hubKind) {
     const { HubIndexPage } = await import("./pages/AuthorityPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     const hubKind = current.hubKind;
     return mount(
       () => (
