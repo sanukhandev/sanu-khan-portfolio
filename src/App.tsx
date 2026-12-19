@@ -4,13 +4,13 @@ import { effect, signal } from "@zaakiyjs/signals";
 import { AskSanuWidget } from "./components/AskSanuWidget";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
-import { getAuthorityPageBySlug } from "./data/seo-pages";
 import type { ToolSlug } from "./data/tools";
 import type { ParsedRoute } from "./data/types";
 import { HomePage } from "./pages/HomePage";
 import { animateLocaleSwitch, animateRouteEnter, registerScrollProgressBar } from "./motion/transitions";
 import { parseRoute, saveLocalePreference } from "./router/routes";
 import { syncDocumentHead } from "./seo/head";
+import { loadRouteMetadata } from "./seo/browser-metadata";
 
 function getInitialRoute(): ParsedRoute {
   if (typeof window === "undefined") {
@@ -24,12 +24,12 @@ async function mountRouteView(
   current: ParsedRoute,
   navigate: (path: string) => void,
   cancellation: AbortSignal,
-  replaceView: () => void
+  replaceView: () => Promise<boolean>
 ): Promise<{ dispose: () => void } | null> {
   if (current.kind === "about") {
     const { AboutPage } = await import("./pages/AboutPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -47,7 +47,7 @@ async function mountRouteView(
   if (current.kind === "work" || current.kind === "projects") {
     const { WorkPage } = await import("./pages/WorkPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -65,7 +65,7 @@ async function mountRouteView(
   if (current.kind === "case-study" || current.kind === "project-detail") {
     const { CaseStudyPage } = await import("./pages/CaseStudyPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -87,7 +87,7 @@ async function mountRouteView(
   if (current.kind === "writing" || current.kind === "blog") {
     const { BlogPage } = await import("./pages/BlogPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -105,7 +105,7 @@ async function mountRouteView(
   if (current.kind === "blog-article") {
     const { BlogArticlePage } = await import("./pages/BlogArticlePage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -123,7 +123,7 @@ async function mountRouteView(
   if (current.kind === "tools") {
     const { ToolsIndexPage } = await import("./pages/ToolsPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -141,7 +141,7 @@ async function mountRouteView(
   if (current.kind === "tool-detail") {
     const { ToolWorkbenchPage } = await import("./pages/ToolsPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -179,11 +179,13 @@ async function mountRouteView(
   }
 
   if (current.kind === "authority" && current.slug) {
+    const [{ AuthorityPage }, { getAuthorityPageBySlug }] = await Promise.all([
+      import("./pages/AuthorityPage"), import("./data/seo-pages")
+    ]);
     const pageData = getAuthorityPageBySlug(current.slug);
     if (pageData) {
-      const { AuthorityPage } = await import("./pages/AuthorityPage");
       if (cancellation.aborted) return null;
-      replaceView();
+      if (!(await replaceView())) return null;
       return mount(
         () => (
           <div class="sk-shell">
@@ -202,7 +204,7 @@ async function mountRouteView(
   if (current.kind === "contact") {
     const { ContactPage } = await import("./pages/ContactPage");
     if (cancellation.aborted) return null;
-    replaceView();
+    if (!(await replaceView())) return null;
     return mount(
       () => (
         <div class="sk-shell">
@@ -218,7 +220,7 @@ async function mountRouteView(
   }
 
   if (cancellation.aborted) return null;
-  replaceView();
+  if (!(await replaceView())) return null;
   return mount(
     () => (
       <div class="sk-shell">
@@ -277,14 +279,26 @@ export function App() {
       // Only the latest request can replace the view.
       loading?.remove();
       loading = null;
-      const replaceView = () => {
+      const clearView = () => {
         stopScrollBar?.();
         stopScrollBar = null;
         mountedHandle?.dispose();
         mountedHandle = null;
         loading = null;
         outlet.textContent = "";
-        syncDocumentHead(current);
+      };
+      // Begin loading head metadata and view together; settle errors even when superseded.
+      const pendingMetadata = loadRouteMetadata(current).then(
+        (entry) => ({ ok: true as const, entry }),
+        (error: unknown) => ({ ok: false as const, error })
+      );
+      const replaceView = async () => {
+        const metadata = await pendingMetadata;
+        if (request.signal.aborted) return false;
+        if (!metadata.ok) throw metadata.error;
+        clearView();
+        syncDocumentHead(current, metadata.entry);
+        return true;
       };
 
       if (current.kind !== "home") {
@@ -332,7 +346,7 @@ export function App() {
         isFirstMount = false;
       }).catch((error: unknown) => {
         if (request.signal.aborted) return;
-        replaceView();
+        clearView();
         const message = document.createElement("p");
         message.setAttribute("role", "alert");
         message.textContent = current.locale === "ar" ? "تعذّر تحميل الصفحة." : "The page could not load.";

@@ -49,7 +49,7 @@ flowchart TD
 4. Navigation uses the History API; `popstate` handles browser back and forward navigation. The home view is eager and other route views load on demand. While a route chunk downloads, the existing shell stays usable; superseded loads cannot replace the newer view.
 5. Route changes dispose the previous mount and scroll-progress handler, recreate the shell and attach transitions and the AI widget.
 
-The shell is recreated when a new route commits. Some rich datasets still load eagerly through route validation, homepage summaries and the client metadata registry. The route split defers view code, not all route data.
+The shell is recreated when a new route commits. Build-time projections supply route slugs and homepage cards without pulling in rich datasets. Non-home metadata loads by route family, while the full registry still generates prerendered HTML and sitemaps. The development and build scripts regenerate these projections automatically; restart the dev server after editing source route or metadata data.
 
 ## Technology stack
 

@@ -6,7 +6,7 @@ import { AUTHORITY_PAGES, getAuthorityPageBySlug } from "../data/seo-pages";
 import { PERSON, SITE_URL, SOCIAL_LINKS } from "../data/site";
 import { DEVELOPER_TOOLS, getToolBySlug } from "../data/tools";
 import type { Locale, ParsedRoute } from "../data/types";
-import { buildPath } from "../router/routes";
+import { buildPath } from "../router/build-path";
 
 export interface SeoRegistryEntry {
   route: string;

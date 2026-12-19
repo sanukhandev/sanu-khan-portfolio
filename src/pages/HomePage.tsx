@@ -4,13 +4,14 @@ import { AboutBoyIllustration, CaseStudyDiagram, HeroBoyIllustration } from "../
 import { ExpertiseIcon, ExternalIcon, SocialIcon } from "../components/Icons";
 import { bindSafeHref } from "../components/SafeLink";
 import { registerHomeAnimations } from "../motion/transitions";
-import { CASE_STUDIES } from "../data/case-studies";
-import { DEV_ARTICLES, formatLocalizedDate, GITHUB_REPOS } from "../data/content-feeds";
+import homeCards from "../data/.client-generated/home-cards.json";
+import { formatLocalizedDate } from "../data/format-localized-date";
+import githubReposJson from "../data/generated/github-repos.json";
 import { EXPERIENCE } from "../data/experience";
 import { pickText, STATUS_LABELS, UI_COPY } from "../data/i18n";
 import { COLLABORATION_AREAS, HIGHLIGHTS, PERSON, SOCIAL_LINKS } from "../data/site";
 import { EXPERTISE_PILLARS } from "../data/skills";
-import type { Locale } from "../data/types";
+import type { CaseStudy, GithubRepo, Locale } from "../data/types";
 import { buildPath } from "../router/routes";
 
 export interface HomePageProps {
@@ -62,7 +63,8 @@ export function HomePage(props: HomePageProps) {
     summary: pickText(entry.summary, locale)
   }));
 
-  const featuredOnHome = CASE_STUDIES.slice(0, 4).map((cs, idx) => ({
+  const featured = homeCards.caseStudies as Pick<CaseStudy, "id" | "number" | "diagramKey" | "status" | "category" | "title" | "subtitle" | "shortDescription" | "slug">[];
+  const featuredOnHome = featured.map((cs, idx) => ({
     id: cs.id,
     number: cs.number,
     diagramKey: cs.diagramKey,
@@ -75,7 +77,7 @@ export function HomePage(props: HomePageProps) {
     href: buildPath(locale, "case-study", cs.slug)
   }));
 
-  const recentArticles = DEV_ARTICLES.slice(0, 3).map((article) => ({
+  const recentArticles = homeCards.articles.map((article) => ({
     id: String(article.id),
     title: article.title,
     description: article.description,
@@ -85,7 +87,7 @@ export function HomePage(props: HomePageProps) {
     topTags: article.tags.slice(0, 3).map((tag) => ({ id: `${article.id}-${tag}`, label: `#${tag}` }))
   }));
 
-  const repos = GITHUB_REPOS.map((repo) => ({
+  const repos = (githubReposJson.repos as GithubRepo[]).map((repo) => ({
     name: repo.name,
     description: repo.description,
     language: repo.language,

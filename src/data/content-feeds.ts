@@ -1,20 +1,11 @@
 import devArticlesJson from "./generated/dev-articles.json";
 import githubReposJson from "./generated/github-repos.json";
-import type { DevArticle, GithubRepo, Locale } from "./types";
+import type { DevArticle, GithubRepo } from "./types";
 
 export const DEV_ARTICLES: DevArticle[] = devArticlesJson.articles as DevArticle[];
 export const GITHUB_REPOS: GithubRepo[] = githubReposJson.repos as GithubRepo[];
 
-export function formatLocalizedDate(isoDate: string, locale: Locale): string {
-  if (!isoDate) return "";
-  const date = new Date(isoDate);
-  if (Number.isNaN(date.getTime())) return isoDate;
-  return new Intl.DateTimeFormat(locale === "ar" ? "ar-AE" : "en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  }).format(date);
-}
+export { formatLocalizedDate } from "./format-localized-date";
 
 export function getRelatedArticles(tags: string[], limit = 3): DevArticle[] {
   const lower = new Set(tags.map((t) => t.toLowerCase()));

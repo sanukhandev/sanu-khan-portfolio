@@ -1,10 +1,13 @@
-import { getBlogArticleBySlug } from "../data/blog-posts";
-import { CASE_STUDIES } from "../data/case-studies";
-import { getProjectByAnySlug } from "../data/legacy-projects";
-import { getAuthorityPageBySlug } from "../data/seo-pages";
-import { getToolBySlug } from "../data/tools";
+import routeIndex from "../data/.client-generated/route-index.json";
+import { buildPath } from "./build-path";
+export { buildPath } from "./build-path";
 import type { Locale, ParsedRoute, RouteKind } from "../data/types";
 
+const caseStudySlugs = new Set(routeIndex.caseStudies.map((entry) => entry.slug));
+const projectSlugs = new Set(routeIndex.projectSlugs);
+const blogSlugs = new Set(routeIndex.blogSlugs);
+const toolSlugs = new Set(routeIndex.toolSlugs);
+const authorityPaths = new Set(routeIndex.authorityPaths);
 const LOCALE_STORAGE_KEY = "sanukhan.portfolio.locale";
 
 export function normalizePathname(rawPath: string): string {
@@ -24,7 +27,7 @@ export function parseRoute(rawPath: string): ParsedRoute {
   if (stripped === "/work") return { locale, kind: "work", pathname };
   if (stripped.startsWith("/work/")) {
     const slug = stripped.slice("/work/".length);
-    if (CASE_STUDIES.some((c) => c.slug === slug)) {
+    if (caseStudySlugs.has(slug)) {
       return { locale, kind: "case-study", slug, pathname };
     }
     return { locale, kind: "work", pathname: buildPath(locale, "work") };
@@ -36,7 +39,7 @@ export function parseRoute(rawPath: string): ParsedRoute {
   if (stripped === "/projects") return { locale: "en", kind: "projects", pathname: "/projects" };
   if (stripped.startsWith("/projects/")) {
     const slug = stripped.slice("/projects/".length);
-    if (getProjectByAnySlug(slug)) {
+    if (projectSlugs.has(slug)) {
       return { locale: "en", kind: "project-detail", slug, pathname: `/projects/${slug}` };
     }
     return { locale: "en", kind: "projects", pathname: "/projects" };
@@ -45,7 +48,7 @@ export function parseRoute(rawPath: string): ParsedRoute {
   if (stripped === "/blog") return { locale: "en", kind: "blog", pathname: "/blog" };
   if (stripped.startsWith("/blog/")) {
     const slug = stripped.slice("/blog/".length);
-    if (getBlogArticleBySlug(slug)) {
+    if (blogSlugs.has(slug)) {
       return { locale: "en", kind: "blog-article", slug, pathname: `/blog/${slug}` };
     }
     return { locale: "en", kind: "blog", pathname: "/blog" };
@@ -54,7 +57,7 @@ export function parseRoute(rawPath: string): ParsedRoute {
   if (stripped === "/tools") return { locale: "en", kind: "tools", pathname: "/tools" };
   if (stripped.startsWith("/tools/")) {
     const slug = stripped.slice("/tools/".length);
-    if (getToolBySlug(slug)) {
+    if (toolSlugs.has(slug)) {
       return { locale: "en", kind: "tool-detail", slug, pathname: `/tools/${slug}` };
     }
     return { locale: "en", kind: "tools", pathname: "/tools" };
@@ -69,46 +72,11 @@ export function parseRoute(rawPath: string): ParsedRoute {
   if (stripped === "/resume") return { locale: "en", kind: "hub", hubKind: "resume", pathname: "/resume" };
 
   // P0/P1 Positioning, Services, Industries, Knowledge, ZaakiyJS authority pages
-  const authority = getAuthorityPageBySlug(stripped);
-  if (authority) {
-    return { locale: "en", kind: "authority", slug: authority.slug, pathname: authority.slug };
+  if (authorityPaths.has(stripped)) {
+    return { locale: "en", kind: "authority", slug: stripped, pathname: stripped };
   }
 
   return { locale, kind: "home", pathname: buildPath(locale, "home") };
-}
-
-export function buildPath(locale: Locale, kind: RouteKind, slug?: string): string {
-  const prefix = locale === "ar" ? "/ar" : "";
-  switch (kind) {
-    case "home":
-      return locale === "ar" ? "/ar" : "/";
-    case "about":
-      return `${prefix}/about`;
-    case "work":
-      return `${prefix}/work`;
-    case "case-study":
-      return slug ? `${prefix}/work/${slug}` : `${prefix}/work`;
-    case "writing":
-      return `${prefix}/writing`;
-    case "contact":
-      return `${prefix}/contact`;
-    case "projects":
-      return "/projects";
-    case "project-detail":
-      return slug ? `/projects/${slug}` : "/projects";
-    case "blog":
-      return "/blog";
-    case "blog-article":
-      return slug ? `/blog/${slug}` : "/blog";
-    case "tools":
-      return "/tools";
-    case "tool-detail":
-      return slug ? `/tools/${slug}` : "/tools";
-    case "authority":
-      return slug ?? "/";
-    case "hub":
-      return slug ? `/${slug}` : "/";
-  }
 }
 
 export function switchLocalePath(current: ParsedRoute, targetLocale: Locale): string {
@@ -153,7 +121,7 @@ export function getAllIndexableRoutes(): {
     { enPath: "/contact", arPath: "/ar/contact", kind: "contact", lastModified: "2026-12-16", priority: 0.8 }
   ];
 
-  const caseStudyRoutes = CASE_STUDIES.map((cs) => ({
+  const caseStudyRoutes = routeIndex.caseStudies.map((cs) => ({
     enPath: `/work/${cs.slug}`,
     arPath: `/ar/work/${cs.slug}`,
     kind: "case-study" as const,

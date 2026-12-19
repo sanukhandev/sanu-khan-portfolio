@@ -5,16 +5,17 @@
   "type": "module",
   "description": "Personal portfolio of Sanu Khan — Solution Architect, Tech Lead & Open-Source Creator. Built with ZaakiyJS.",
   "scripts": {
-    "dev": "vite",
+    "dev": "pnpm build:client-data && vite",
     "sync:data": "node scripts/sync-data.mjs",
+    "build:client-data": "vite build --ssr src/data/client-data-source.ts --outDir .seo-cache/client-data --emptyOutDir && node scripts/generate-client-data.mjs",
     "build:seo-registry": "vite build --ssr src/seo/registry.ts --outDir .seo-cache --emptyOutDir",
     "build:ask-retrieval": "vite build --ssr src/lib/hybrid-retrieval.ts --outDir api/_generated --emptyOutDir",
-    "build": "pnpm build:ask-retrieval && tsc --noEmit && vite build && pnpm build:seo-registry && node scripts/postbuild-seo.mjs",
+    "build": "pnpm build:client-data && pnpm build:ask-retrieval && tsc --noEmit && vite build && pnpm build:seo-registry && node scripts/postbuild-seo.mjs",
     "validate:seo": "node scripts/validate-seo.mjs",
     "validate:bundle": "node scripts/validate-client-bundle.mjs",
     "preview": "vite preview --port 4173",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "typecheck": "pnpm build:client-data && tsc --noEmit",
+    "test": "pnpm build:client-data && vitest run",
     "check": "pnpm typecheck && pnpm test && pnpm build && pnpm validate:seo && pnpm validate:bundle"
   },
   "dependencies": {

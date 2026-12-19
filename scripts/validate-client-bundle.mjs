@@ -27,4 +27,4 @@ const initialBytes = gzipBytes(initial);
 const totalBytes = gzipBytes(new Set(Object.values(manifest)
   .map((chunk) => chunk.file).filter((file) => file.endsWith(".js"))));
 console.log(`Client JavaScript gzip: ${initialBytes} initial / ${totalBytes} total bytes`);
-assert(initialBytes <= 145_000, "Initial JavaScript exceeds the 145,000-byte gzip regression budget");
+assert(initialBytes <= 70_000, "Initial JavaScript exceeds the 70,000-byte gzip regression budget");
