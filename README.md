@@ -46,10 +46,10 @@ flowchart TD
 1. The browser receives route-specific HTML and metadata.
 2. `src/main.tsx` clears the `#app` fallback and mounts `App` using `@zaakiyjs/dom`.
 3. `src/App.tsx` stores the parsed route in a signal and uses an effect to synchronize metadata and mount the route view.
-4. Navigation uses the History API; `popstate` handles browser back and forward navigation.
+4. Navigation uses the History API; `popstate` handles browser back and forward navigation. The home view is eager and other route views load on demand. While a route chunk downloads, the existing shell stays usable; superseded loads cannot replace the newer view.
 5. Route changes dispose the previous mount and scroll-progress handler, recreate the shell and attach transitions and the AI widget.
 
-The current shell is not persistent across route changes. All page components are statically imported. These are deliberate areas for future optimization, not claims of existing lazy loading.
+The shell is recreated when a new route commits. Some rich datasets still load eagerly through route validation, homepage summaries and the client metadata registry. The route split defers view code, not all route data.
 
 ## Technology stack
 
@@ -296,6 +296,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm validate:seo
+pnpm validate:bundle
 ```
 
 Run lint when configured. Do not report a lint pass when the script is absent. Inspect generated files and `git status` after building. Record exact command results, failures and unverified checks in the PR. Never weaken tests to obtain a passing result.

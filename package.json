@@ -11,10 +11,11 @@
     "build:ask-retrieval": "vite build --ssr src/lib/hybrid-retrieval.ts --outDir api/_generated --emptyOutDir",
     "build": "pnpm build:ask-retrieval && tsc --noEmit && vite build && pnpm build:seo-registry && node scripts/postbuild-seo.mjs",
     "validate:seo": "node scripts/validate-seo.mjs",
+    "validate:bundle": "node scripts/validate-client-bundle.mjs",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm typecheck && pnpm test && pnpm build && pnpm validate:seo"
+    "check": "pnpm typecheck && pnpm test && pnpm build && pnpm validate:seo && pnpm validate:bundle"
   },
   "dependencies": {
     "@google/genai": "^3.10.0",
