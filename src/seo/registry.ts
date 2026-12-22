@@ -228,7 +228,9 @@ export function resolveSeoEntry(route: ParsedRoute): SeoRegistryEntry {
           ...(post.keyTakeaways.length ? [{ heading: "Key takeaways", bullets: post.keyTakeaways }] : []),
           ...post.sections.map((section) => ({ heading: section.heading, text: section.body.join("\n\n"), code: section.code }))
         ],
-        links: post.relatedLinks
+        links: post.canonicalExternalUrl
+          ? [...post.relatedLinks, { label: "Read and discuss on DEV Community", href: post.canonicalExternalUrl }]
+          : post.relatedLinks
       },
       searchIntent: "Informational / Technical writing",
       audience: "Software engineers & architects",

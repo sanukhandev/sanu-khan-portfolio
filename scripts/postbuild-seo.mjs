@@ -25,7 +25,10 @@ function renderInitialContent(entry) {
   const sections = content.sections.map(({ heading, text, bullets, code, steps }) =>
     `<section><h2>${escapeAttr(heading)}</h2>${text ? `<p>${escapeAttr(text)}</p>` : ""}${bullets?.length ? `<ul>${bullets.map((item) => `<li>${escapeAttr(item)}</li>`).join("")}</ul>` : ""}${steps?.length ? `<ol>${steps.map((item) => `<li>${escapeAttr(item)}</li>`).join("")}</ol>` : ""}${code ? `<pre><code>${escapeAttr(code)}</code></pre>` : ""}</section>`
   ).join("");
-  const links = content.links.filter(({ href }) => /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(href));
+  const links = content.links.filter(({ href }) =>
+    /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(href) ||
+    (entry.pageType === "BlogPosting" && /^https:\/\/dev\.to\/sanukhandev\/[a-z0-9-]+$/.test(href))
+  );
   const evidence = links.length
     ? `<section><h2>Related work</h2><ul>${links.map(({ label, href }) => `<li><a href="${escapeAttr(href)}">${escapeAttr(label)}</a></li>`).join("")}</ul></section>`
     : "";
