@@ -97,9 +97,9 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
             <span class={liveReactions.value > 0 ? "sk-badge" : "sk-hidden"}>
               ♥ {liveReactions.value}
             </span>
-            <span class={liveComments.value > 0 ? "sk-badge" : "sk-hidden"}>
+            <a href="#sk-blog-discussion" onClick={(event) => jumpToBlogSection(event, "sk-blog-discussion")} class={liveComments.value > 0 ? "sk-badge" : "sk-hidden"} aria-label="Jump to the community discussion">
               Comments: {liveComments.value}
-            </span>
+            </a>
           </div>
           <h1 class="sk-display sk-display-bold" style={{ color: "#ffffff" }}>{article.title}</h1>
           <p style={{ margin: "0", fontSize: "1.1rem", color: "#d4d4d8", maxWidth: "66ch" }}>
