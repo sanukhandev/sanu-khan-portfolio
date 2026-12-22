@@ -50,7 +50,7 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
     const discussion = document.getElementById("sk-blog-discussion");
     const discussionId = getDevDiscussionId(article);
     const disposeDiscussion = discussion && discussionId
-      ? mountBlogDiscussion(discussion, discussionId)
+      ? mountBlogDiscussion(discussion, discussionId, (count) => { liveComments.value = count; })
       : undefined;
     if (!hasExternal) return disposeDiscussion;
     const controller = new AbortController();
@@ -63,7 +63,6 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
       staticBody?.querySelectorAll(".sk-blog-anchor").forEach((heading) => heading.removeAttribute("id"));
       if (toc) updateBlogContents(toc, container);
       liveReactions.value = detail.reactionsCount;
-      liveComments.value = detail.commentsCount;
       liveLoaded.value = true;
     });
     return () => {
@@ -99,7 +98,7 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
               ♥ {liveReactions.value}
             </span>
             <span class={liveComments.value > 0 ? "sk-badge" : "sk-hidden"}>
-              💬 {liveComments.value}
+              Comments: {liveComments.value}
             </span>
           </div>
           <h1 class="sk-display sk-display-bold" style={{ color: "#ffffff" }}>{article.title}</h1>
@@ -112,8 +111,8 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
             ))}
           </div>
           <div class={hasExternal ? "sk-meta-row" : "sk-hidden"}>
-            <a href="#sk-blog-discussion" onClick={(event) => jumpToBlogSection(event, "sk-blog-discussion")} class="sk-btn sk-btn-outline-inverse sk-btn-sm">Jump to discussion ↓</a>
-            <a href="https://dev.to/sanukhandev" ref={bindSafeHref(externalUrl)} target="_blank" rel="noopener noreferrer" class="sk-btn sk-btn-outline-inverse sk-btn-sm">Original on DEV ↗</a>
+            <a href="#sk-blog-discussion" onClick={(event) => jumpToBlogSection(event, "sk-blog-discussion")} class="sk-btn sk-btn-outline-inverse sk-btn-sm">Jump to discussion</a>
+            <a href="https://dev.to/sanukhandev" ref={bindSafeHref(externalUrl)} target="_blank" rel="noopener noreferrer" class="sk-btn sk-btn-outline-inverse sk-btn-sm">Original on DEV</a>
           </div>
         </div>
       </header>
@@ -124,7 +123,7 @@ export function BlogArticlePage(props: BlogArticlePageProps) {
             <nav class="sk-blog-toc" aria-label="Article contents">
               <h2>In this article</h2>
               <div id="sk-blog-toc" />
-              <a href="#sk-blog-discussion" onClick={(event) => jumpToBlogSection(event, "sk-blog-discussion")} class={hasExternal ? "sk-blog-toc-discussion" : "sk-hidden"}>Community discussion ↓</a>
+              <a href="#sk-blog-discussion" onClick={(event) => jumpToBlogSection(event, "sk-blog-discussion")} class={hasExternal ? "sk-blog-toc-discussion" : "sk-hidden"}>Community discussion</a>
             </nav>
           </aside>
           <div class="sk-blog-main">

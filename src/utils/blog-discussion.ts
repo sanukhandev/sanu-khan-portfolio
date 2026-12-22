@@ -35,15 +35,15 @@ function renderComment(comment: DevDiscussionComment): HTMLAnchorElement {
     ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(date)
     : "";
   identity.append(name, el("span", "sk-comment-meta", [`@${comment.username}`, dateText].filter(Boolean).join(" · ")));
-  top.append(avatar, identity, el("span", "sk-comment-external", "↗"));
+  top.append(avatar, identity, el("span", "sk-comment-external", "DEV"));
   card.append(top);
   if (comment.parentAuthor) card.append(el("div", "sk-comment-meta", `Reply to ${comment.parentAuthor}`));
-  card.append(el("p", "sk-comment-text", commentText(comment.bodyHtml)), el("span", "sk-comment-link", "View / reply on DEV ↗"));
+  card.append(el("p", "sk-comment-text", commentText(comment.bodyHtml)), el("span", "sk-comment-link", "View / reply on DEV"));
   return card;
 }
 
 /** Client-side, read-only sync. A refresh replaces the list so edited/deleted comments don't linger. */
-export function mountBlogDiscussion(root: HTMLElement, articleId: number): () => void {
+export function mountBlogDiscussion(root: HTMLElement, articleId: number, onCount: (count: number) => void): () => void {
   const list = root.querySelector<HTMLElement>("[data-discussion-list]");
   const status = root.querySelector<HTMLElement>("[data-discussion-status]");
   const refresh = root.querySelector<HTMLButtonElement>("[data-discussion-refresh]");
@@ -60,14 +60,17 @@ export function mountBlogDiscussion(root: HTMLElement, articleId: number): () =>
     refresh!.disabled = true;
     list!.setAttribute("aria-busy", "true");
     status!.textContent = "Loading discussion from DEV…";
+    onCount(0);
     // Remove outdated content before revalidating (including deleted source comments).
     list!.replaceChildren();
     try {
       const comments = await fetchDevDiscussion(articleId, controller.signal);
-      if (disposed || active !== controller || controller.signal.aborted) return;
+      if (disposed || active !== controller) return;
+      if (controller.signal.aborted) throw new Error("DEV discussion timed out");
       const fragment = document.createDocumentFragment();
       for (const comment of comments) fragment.append(renderComment(comment));
       list!.append(fragment);
+      onCount(comments.length);
       status!.textContent = comments.length ? `${comments.length} ${comments.length === 1 ? "comment" : "comments"} · synced from DEV` : "No comments yet. Start the conversation on DEV.";
     } catch {
       if (!disposed && active === controller) status!.textContent = "Discussion could not be loaded. Refresh or view it on DEV.";

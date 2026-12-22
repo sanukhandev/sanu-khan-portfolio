@@ -314,7 +314,7 @@ Recommended browser regression coverage: direct navigation and refresh, history 
 
 ### Vercel
 
-`vercel.json` specifies `pnpm build`, output `dist`, asset caching, security headers, canonical-host redirects and API routing. Current main configuration explicitly enables main, `2026/12/dev`, `2026/12/hotfix-portfolio-hardening` `2026/12/hotfix-organic-seo` and `2026/12/dev-blog-discussion`; the ignore command also restricts branches. Update both policies deliberately when enabling new preview branches. Existing dev configuration was observed to differ from main; synchronize safely before relying on previews.
+`vercel.json` specifies `pnpm build`, output `dist`, asset caching, security headers, canonical-host redirects and API routing. Current main configuration explicitly enables main, `2026/12/dev`, `2026/12/hotfix-portfolio-hardening`, `2026/12/hotfix-organic-seo` and `2026/12/dev-blog-discussion`; the ignore command also restricts branches. Update both policies deliberately when enabling new preview branches. Existing dev configuration was observed to differ from main; synchronize safely before relying on previews.
 
 Production uses `www.sanukhan.dev`; the apex host redirects to it. Verify the deployment URL and status before reporting a preview as available. Never deploy production without approval.
 
