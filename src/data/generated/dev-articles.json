@@ -1,7 +1,22 @@
 {
-  "syncedAt": "2026-12-18T04:06:50.338Z",
+  "syncedAt": "2026-12-22T04:06:44.398Z",
   "source": "https://dev.to/sanukhandev",
   "articles": [
+    {
+      "id": 5319067,
+      "title": "How to Benchmark a Coding Agent on Your Own Codebase",
+      "description": "A practical scorecard for testing coding agents on real changes, from browser acceptance to reviewer time and cost per accepted patch.",
+      "url": "https://dev.to/sanukhandev/how-to-benchmark-a-coding-agent-on-your-own-codebase-124c",
+      "coverImage": null,
+      "publishedAt": "2026-12-20T12:12:14Z",
+      "readingTimeMinutes": 4,
+      "tags": [
+        "agents",
+        "ai",
+        "softwareengineering",
+        "testing"
+      ]
+    },
     {
       "id": 5282423,
       "title": "Introducing ZaakiyJS: A Compiler-First, Signal-Driven TypeScript Framework",
