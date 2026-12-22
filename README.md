@@ -198,6 +198,8 @@ Unknown client routes currently fall back to home or the relevant index. Hosting
 
 ### External content synchronization
 
+DEV article detail pages also load their public discussion at view time using the cached article ID. The discussion is read-only: nested replies link directly to the original DEV comment, with a refresh action and a link to the original post if the API is unavailable. No comment submission, authentication, or comment-body storage is added to the portfolio. Original-only articles have no DEV discussion.
+
 `pnpm sync:data` fetches up to three pages of DEV.to articles (100 per page) and public GitHub repository metadata. GitHub entries are filtered by an explicit allowlist. If a remote request fails, an existing cache is retained; without a cache, the script fails. The command is separate from `pnpm build`, so refreshing external content is not guaranteed on every build. Review generated JSON diffs before committing. The GitHub allowlist still references the former portfolio repository; review that entry before the next refresh.
 
 ## Serverless APIs
@@ -312,7 +314,7 @@ Recommended browser regression coverage: direct navigation and refresh, history 
 
 ### Vercel
 
-`vercel.json` specifies `pnpm build`, output `dist`, asset caching, security headers, canonical-host redirects and API routing. Current main configuration explicitly enables main, `2026/12/dev`, `2026/12/hotfix-portfolio-hardening` and `2026/12/hotfix-organic-seo`; the ignore command also restricts branches. Update both policies deliberately when enabling new preview branches. Existing dev configuration was observed to differ from main; synchronize safely before relying on previews.
+`vercel.json` specifies `pnpm build`, output `dist`, asset caching, security headers, canonical-host redirects and API routing. Current main configuration explicitly enables main, `2026/12/dev`, `2026/12/hotfix-portfolio-hardening`, `2026/12/hotfix-organic-seo` and `2026/12/dev-blog-discussion`; the ignore command also restricts branches. Update both policies deliberately when enabling new preview branches. Existing dev configuration was observed to differ from main; synchronize safely before relying on previews.
 
 Production uses `www.sanukhan.dev`; the apex host redirects to it. Verify the deployment URL and status before reporting a preview as available. Never deploy production without approval.
 

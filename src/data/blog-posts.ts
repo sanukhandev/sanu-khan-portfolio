@@ -336,6 +336,10 @@ export const ALL_BLOG_ARTICLES: BlogArticleRecord[] = [
   })
 ];
 
+export function getDevDiscussionId(article: BlogArticleRecord): number | undefined {
+  return DEV_ARTICLES.find((item) => item.url === article.canonicalExternalUrl)?.id;
+}
+
 export function getBlogArticleBySlug(slug: string): BlogArticleRecord | undefined {
   return ALL_BLOG_ARTICLES.find((a) => a.slug === slug);
 }

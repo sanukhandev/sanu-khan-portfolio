@@ -6,10 +6,11 @@
       "main": true,
       "2026/12/dev": true,
       "2026/12/hotfix-portfolio-hardening": true,
-      "2026/12/hotfix-organic-seo": true
+      "2026/12/hotfix-organic-seo": true,
+      "2026/12/dev-blog-discussion": true
     }
   },
-  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in \"\"|main|2026/12/dev|2026/12/hotfix-portfolio-hardening|2026/12/hotfix-organic-seo) exit 1 ;; *) exit 0 ;; esac",
+  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in \"\"|main|2026/12/dev|2026/12/hotfix-portfolio-hardening|2026/12/hotfix-organic-seo|2026/12/dev-blog-discussion) exit 1 ;; *) exit 0 ;; esac",
   "headers": [
     {
       "source": "/assets/(.*\\.js)",
