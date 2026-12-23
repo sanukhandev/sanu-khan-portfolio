@@ -2,12 +2,16 @@ import { mount } from "@zaakiyjs/dom";
 import "virtual:zaakiy-styles.css";
 import "./styles/theme.css";
 import { App } from "./App";
+import { finishFirstPaint } from "./first-paint";
 
 const target = document.getElementById("app");
 if (!target) {
   throw new Error("Missing #app mount container");
 }
 
-// Clear initial zero-JS SEO fallback before mounting live ZaakiyJS app
-target.textContent = "";
-mount(() => <App />, target);
+try {
+  mount(() => <App />, target);
+} catch (error) {
+  finishFirstPaint(false);
+  throw error;
+}

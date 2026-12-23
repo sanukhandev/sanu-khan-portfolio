@@ -48,8 +48,8 @@ function buildRouteHtml(baseHtml, entry) {
       ? `<link rel="alternate" hreflang="en" href="${escapeAttr(entry.enUrl)}" />\n    <link rel="alternate" hreflang="ar" href="${escapeAttr(entry.arUrl)}" />\n    <link rel="alternate" hreflang="x-default" href="${escapeAttr(entry.enUrl)}" />`
       : "";
 
-  // Initial server-rendered semantic primary content inside #app for zero-JS crawlers & AEO/GEO
-  const ssrFallback = `<div id="app"><main style="max-width:960px;margin:0 auto;padding:2rem 1rem;font-family:Sora,system-ui,sans-serif">${renderInitialContent(entry)}<nav aria-label="Primary links"><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/projects">Projects</a> · <a href="/industries">Industries</a> · <a href="/knowledge">Knowledge</a> · <a href="/blog">Blog</a> · <a href="/tools">Tools</a> · <a href="/open-source/zaakiyjs">ZaakiyJS</a> · <a href="/contact">Contact</a></nav></main></div>`;
+  // Keep semantic HTML outside the app mount so it survives startup failures.
+  const ssrFallback = `<main id="sk-static-fallback" style="max-width:960px;margin:0 auto;padding:2rem 1rem;font-family:Sora,system-ui,sans-serif">${renderInitialContent(entry)}<nav aria-label="Primary links"><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/projects">Projects</a> · <a href="/industries">Industries</a> · <a href="/knowledge">Knowledge</a> · <a href="/blog">Blog</a> · <a href="/tools">Tools</a> · <a href="/open-source/zaakiyjs">ZaakiyJS</a> · <a href="/contact">Contact</a></nav></main><div id="app"></div>`;
 
   let html = baseHtml
     .replace(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${entry.locale}" dir="${dir}">`)

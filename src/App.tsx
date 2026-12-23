@@ -4,6 +4,7 @@ import { effect, signal } from "@zaakiyjs/signals";
 import { AskSanuWidget } from "./components/AskSanuWidget";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
+import { finishFirstPaint } from "./first-paint";
 import type { ToolSlug } from "./data/tools";
 import type { ParsedRoute } from "./data/types";
 import { HomePage } from "./pages/HomePage";
@@ -301,7 +302,7 @@ export function App() {
         return true;
       };
 
-      if (current.kind !== "home") {
+      if (!isFirstMount && current.kind !== "home") {
         loading = document.createElement("p");
         loading.setAttribute("role", "status");
         loading.textContent = current.locale === "ar" ? "جارٍ تحميل الصفحة..." : "Loading page...";
@@ -343,6 +344,7 @@ export function App() {
           const mainEl = document.getElementById("main-content");
           if (mainEl) animateRouteEnter(mainEl);
         }
+        if (isFirstMount) finishFirstPaint(true);
         isFirstMount = false;
       }).catch((error: unknown) => {
         if (request.signal.aborted) return;
@@ -354,6 +356,7 @@ export function App() {
         retry.href = current.pathname;
         retry.textContent = current.locale === "ar" ? "إعادة المحاولة" : "Try again";
         outlet.append(message, retry);
+        if (isFirstMount) finishFirstPaint(false);
         console.error("Unable to mount portfolio route", error);
       });
     });
