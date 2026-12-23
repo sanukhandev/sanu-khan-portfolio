@@ -365,7 +365,7 @@ export const AUTHORITY_PAGES: AuthorityPageData[] = [
     section: "service",
     priority: "P0",
     badge: "Primary Service · Enterprise Integrations",
-    title: "API & Enterprise Integration Services",
+    title: "API Integration Services in Dubai",
     subtitle: "Connecting SAP, PIM, Shopify, Kibo, CRM, aviation, and Microsoft 365 platforms through contract-first APIs and event-driven architecture.",
     seoTitle: "API Integration Services in Dubai | Sanu Khan",
     seoDescription: "Connect SAP, commerce and CRM systems with reliable APIs and event-driven integration. See enterprise case studies and discuss your project in Dubai.",
@@ -373,7 +373,7 @@ export const AUTHORITY_PAGES: AuthorityPageData[] = [
     searchIntent: "Commercial service (preserved primary canonical URL)",
     audience: "Enterprise IT leaders, retail/commerce/logistics teams in UAE & globally",
     publishedAt: "2026-10-22",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-23",
     summary: "I design and implement reliable API and event-driven integration layers that connect ERP, PIM, e-commerce, CRM, and operational systems without fragile point-to-point coupling.",
     problemHeading: "The hidden cost of brittle integrations",
     problemBody: "Point-to-point webhooks and nightly batch scripts fail silently during traffic spikes, causing stale prices, oversold inventory, duplicate CRM records, and manual reconciliation work.",
@@ -382,7 +382,8 @@ export const AUTHORITY_PAGES: AuthorityPageData[] = [
       "Define canonical domain schemas (products, pricing, inventory, orders, leads) decoupled from vendor-specific payloads.",
       "Use durable message brokers (Azure Event Hubs, Kafka, RabbitMQ) with idempotent consumers and dead-letter queues.",
       "Implement delta synchronisation to minimise third-party API rate-limit pressure.",
-      "Add correlation IDs, structured logging, and reconciliation hooks for operational visibility."
+      "Add correlation IDs, structured logging, and reconciliation hooks for operational visibility.",
+      "Retail example: SAP and PIM changes were published as standardised product, price and inventory events. Azure Functions and Node.js services sent those updates to Shopify and Kibo, so a slow storefront API did not block upstream ERP updates."
     ],
     architectureHeading: "Verified integration stack",
     architecturePoints: [
