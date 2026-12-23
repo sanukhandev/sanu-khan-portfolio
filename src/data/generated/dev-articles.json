@@ -1,7 +1,22 @@
 {
-  "syncedAt": "2026-12-22T04:06:44.398Z",
+  "syncedAt": "2026-12-23T04:07:05.506Z",
   "source": "https://dev.to/sanukhandev",
   "articles": [
+    {
+      "id": 5335131,
+      "title": "AI Security Agents: Why Detection and Remediation Need Separate Trust Boundaries",
+      "description": "Design an AI-assisted incident response pipeline with independent evidence, scoped approvals, short-lived execution rights and safe recovery.",
+      "url": "https://dev.to/sanukhandev/ai-security-agents-why-detection-and-remediation-need-separate-trust-boundaries-3m9c",
+      "coverImage": null,
+      "publishedAt": "2026-12-22T05:58:40Z",
+      "readingTimeMinutes": 6,
+      "tags": [
+        "agents",
+        "ai",
+        "cybersecurity",
+        "security"
+      ]
+    },
     {
       "id": 5319067,
       "title": "How to Benchmark a Coding Agent on Your Own Codebase",
