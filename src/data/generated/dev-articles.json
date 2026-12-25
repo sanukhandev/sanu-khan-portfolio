@@ -1,7 +1,22 @@
 {
-  "syncedAt": "2026-12-23T04:07:05.506Z",
+  "syncedAt": "2026-12-25T04:07:05.816Z",
   "source": "https://dev.to/sanukhandev",
   "articles": [
+    {
+      "id": 5355230,
+      "title": "Exactly-Once Data Ingestion: Why Durable Checkpoints Matter More Than Retries",
+      "description": "A practical design for replay-safe ingestion using atomic checkpoints, stable event identities, idempotent writes and crash recovery.",
+      "url": "https://dev.to/sanukhandev/exactly-once-data-ingestion-why-durable-checkpoints-matter-more-than-retries-8nj",
+      "coverImage": null,
+      "publishedAt": "2026-12-24T06:03:21Z",
+      "readingTimeMinutes": 6,
+      "tags": [
+        "architecture",
+        "backend",
+        "database",
+        "systemdesign"
+      ]
+    },
     {
       "id": 5335131,
       "title": "AI Security Agents: Why Detection and Remediation Need Separate Trust Boundaries",
